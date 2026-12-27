@@ -9,6 +9,7 @@
 
 ### Website and office plan
 
+- Opening the skill installer preview and moving between its screenshots preserves the main tour’s selected image and zoom level, even when focus returns before the dialog close event.
 - The bilingual tour captures full windows and close-ups separately, keeps the selected framing when enlarged and shows the full SEO label. Fixed repeat visits to help sections and the nested-site error page.
 - Publishers can build a separate source and browser-only site with `scripts/package-site.ps1 -SourceOnly`. Its sole ZIP is the reviewed source archive. The usage study now distinguishes the RC1 run from the offline RC4 replay.
 

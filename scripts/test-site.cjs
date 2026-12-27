@@ -362,13 +362,26 @@ async function checkPlayground(p, lang) {
   await checkLength(1809);
 
   const originalScene = await p.getAttribute('.shot:visible', 'data-image');
+  const originalFrame = await p.getAttribute('.viewer', 'data-closeup');
+  const originalSource = await p.getAttribute('.shot:visible img', 'src');
+  const unchangedGallery = async () => {
+    assert.equal(await p.getAttribute('.shot:visible', 'data-image'), originalScene);
+    assert.equal(await p.getAttribute('.viewer', 'data-closeup'), originalFrame);
+    assert.equal(await p.getAttribute('.shot:visible img', 'src'), originalSource);
+  };
   await p.click('.skill-screen');
+  assert((await p.getAttribute('#lightbox img', 'src')).endsWith('skills-' + lang + '.png'));
+  await unchangedGallery();
+  await p.keyboard.press('ArrowRight');
+  assert((await p.getAttribute('#lightbox img', 'src')).endsWith('comparison-' + lang + '.png'));
+  await unchangedGallery();
+  await p.click('[data-prev]');
   assert((await p.getAttribute('#lightbox img', 'src')).endsWith('skills-' + lang + '.png'));
   await p.click('[data-fit]');
   assert(await p.locator('#lightbox.actual').isVisible());
   await p.keyboard.press('Escape');
   await p.waitForSelector('.skill-screen:focus');
-  assert.equal(await p.getAttribute('.shot:visible', 'data-image'), originalScene);
+  await unchangedGallery();
   await p.click('[data-closeup-choice=false]');
   assert.equal(await p.getAttribute('.viewer', 'data-closeup'), 'false');
   await p.click('[data-closeup-choice=true]');

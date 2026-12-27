@@ -518,6 +518,22 @@ async function checkScrollReplay(b, lang, file) {
   );
 }
 
+// Lazy images can be visible before the browser starts the requested load.
+// Verify the selected resource, then decode it and still fail on a broken PNG.
+async function decodedShot(page, selector, expected) {
+  const photo = page.locator(selector);
+  await photo.scrollIntoViewIfNeeded();
+  await page.waitForFunction((target) => {
+    const img = document.querySelector(target);
+    return img?.complete && img.currentSrc === img.src;
+  }, selector);
+  const file = await photo.evaluate(async (img) => {
+    await img.decode();
+    return img.currentSrc.split('/').pop();
+  });
+  assert.equal(file, expected);
+  return photo;
+}
 async function local(b, lang, file) {
   const page = await b.newPage({
     viewport: { width: 1480, height: 954 },
@@ -556,28 +572,22 @@ async function local(b, lang, file) {
   assert.match(await page.innerText('.pin-readout:visible'), /18,919/);
   for (const scene of ['approval', 'editor', 'skills', 'comparison', 'handoff']) {
     await page.click('[data-scene=' + scene + ']');
-    const photo = page.locator('#shot-' + scene + ' img');
-    await photo.scrollIntoViewIfNeeded();
     for (const detail of [false, true]) {
       await page.click('[data-closeup-choice=' + detail + ']');
       const key = scene + (detail ? '-detail-' : '-') + lang + '.png';
-      const density = await photo.evaluate(async (img) => {
-        await img.decode();
+      const photo = await decodedShot(page, '#shot-' + scene + ' img', key);
+      const density = await photo.evaluate((img) => {
         const rect = img.getBoundingClientRect();
         return {
-          src: img.currentSrc.split('/').pop(),
           width: img.naturalWidth / rect.width,
           height: img.naturalHeight / rect.height,
           contained: rect.width > 0 && rect.width <= img.parentElement.clientWidth + 1,
         };
       });
-      assert.equal(density.src, key);
       assert(density.contained && Math.min(density.width, density.height) >= (detail ? 3 : 2), key);
       await page.click('[data-open-shot]');
       await page.waitForSelector('dialog[open]');
-      const zoom = page.locator('#lightbox img');
-      await zoom.evaluate((img) => img.decode());
-      assert((await zoom.getAttribute('src')).endsWith(key));
+      const zoom = await decodedShot(page, '#lightbox img', key);
       await page.click('[data-fit]');
       assert(await zoom.evaluate((img) => img.width * devicePixelRatio <= img.naturalWidth + 1));
       if (detail) {
@@ -698,7 +708,7 @@ async function subpath(b) {
   await p.waitForURL(host + 'en/index.html');
   await p.click('[data-side-choice=b]');
   await p.click('[data-scene=editor]');
-  await p.locator('#shot-editor img').evaluate((el) => el.decode());
+  await decodedShot(p, '#shot-editor img', 'editor-detail-en.png');
   for (const [id, suffix] of packages) {
     assert.equal(
       await p.locator('[data-download=' + id + ']').evaluate((a) => a.href),

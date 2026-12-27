@@ -1,0 +1,66 @@
+Plum Office for Windows x64 • Release candidate
+
+1. Extract the complete ZIP into a new folder. Keep runtime, fonts and all
+   interface files beside Plum Office.exe. The executable is unsigned.
+   Check the source and SHA-256 before running a downloaded package.
+   You need Windows 10 or 11 x64, .NET Framework 4.8 and the Microsoft
+   Edge WebView2 Runtime. No Office suite, Node.js or compiler is required.
+   The launcher checks the packaged interface and libraries. If the files
+   do not match, extract a new, trusted copy into a separate folder.
+
+2. Open Plum Office.exe. Choose English or Korean. To try a task without
+   signing in, start without a connection, enter a request, review the plan,
+   choose Manual and paste the reply from your preferred assistant.
+   You can also open index.html separately in a browser for manual use.
+   On Windows, clients may contact their services to check sign-in or
+   available models before you select one. No task prompt is sent then.
+
+3. For automatic runs, install an official CLI in a supported location and
+   sign in there with your own account. Recheck its status in Connections.
+   Pick your CEO, quick model and team limit. Keep approval enabled while
+   trying it out. The CEO planning call uses your account even if you stop
+   before sending to the teams. Quick question skips planning.
+
+4. Check the destination, included reference, services and maximum calls
+   before sending. Ctrl+Enter previews the plan. Enter follows the visible
+   button. Shift+Enter adds a line. Use Office to inspect handoffs and Usage
+   for provider-reported counts or estimates. No API key is requested.
+
+5. Save workflow keeps team assignments and settings for a new request.
+   It leaves earlier text behind. Reported costs take priority over local
+   rate estimates. Missing amounts do not imply free usage.
+   Usage > Compare runs puts two requests side by side. Rate equivalents
+   are estimates. Record a statement amount only for an attributable job.
+   Copy figures includes these entries. Check them before sharing.
+
+   To share one workflow, use the download button beside it in Workflows.
+   Enter a new name. The file includes only that name and its steps.
+
+6. Open Local data to export a room or workflows. Plain JSON archives can
+   contain private text. They exclude drafts, connections and usage. Keep
+   them safe. Imported rooms are read-only. Imports make no model calls.
+
+Keep sensitive data out of prompts, attachments, feedback and screenshots.
+Selected services can receive the request, earlier context and team outputs.
+Their CLIs may log independently. The app stores local data in your Windows
+profile under %LOCALAPPDATA%\PlumOffice. Browser storage is separate.
+A static HTML preview disables scripts and network access. Exported source
+can still contain active code. Inspect it before opening it outside the app.
+
+To update, back up your work, exit the app and extract a new ZIP separately.
+The app can reuse the same Windows profile. Removing the folder does not
+erase that profile or uninstall other programs.
+
+Teams and skills
+Choose a team and assignment, then Install & manage. Paste a shared
+skills add command or GitHub URL and select Find, or open a local folder.
+Review the files and scope before installing. Only text from linked skills
+goes to the selected model. Commands and bundled scripts never run.
+Files stay in this profile. Keep the originals for moves between devices.
+Switch a team off to preserve its choices, or remove it under Edit team.
+
+Official setup
+Codex             https://developers.openai.com/codex/cli/
+Claude Code       https://code.claude.com/docs/en/quickstart
+Antigravity CLI   https://antigravity.google/docs/getting-started/?app=antigravity&tab=cli
+WebView2 Runtime  https://developer.microsoft.com/microsoft-edge/webview2/#download

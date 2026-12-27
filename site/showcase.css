@@ -1,0 +1,743 @@
+/* Interactive skill example. Everything here is local to the page. */
+.skill-section {
+  border-top: 1px solid var(--line);
+}
+.skill-heading,
+.skill-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 110px);
+  align-items: end;
+}
+.skill-heading p {
+  font-size: clamp(16px, 1.32vw, 21px);
+  line-height: 1.62;
+  letter-spacing: -0.022em;
+  color: var(--soft);
+  max-width: 32em;
+  text-wrap: pretty;
+}
+.skill-lab {
+  --pad: clamp(20px, 2.7vw, 44px);
+  margin-top: clamp(30px, 3.3vw, 58px);
+  background: var(--surface);
+  border: 1px solid var(--hard);
+  border-radius: 20px;
+  overflow: clip;
+  box-shadow: 0 30px 58px -44px #000b;
+}
+.light .skill-lab {
+  box-shadow: 0 24px 55px -48px #10204980;
+}
+.lab-title,
+.lab-title strong,
+.lab-title button,
+.skill-command,
+.skill-command button,
+.skill-power,
+.lab-files h3,
+.doc-row,
+.target-row,
+.lab-result,
+.character-count,
+.skill-notes h3,
+.skill-screen {
+  display: flex;
+  align-items: center;
+}
+.lab-title {
+  gap: 16px;
+  padding: 16px var(--pad);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.lab-title strong {
+  font-weight: 620;
+  gap: 10px;
+  color: var(--fg);
+  font-size: 17px;
+}
+.lab-title svg,
+.skill-notes h3 svg {
+  color: var(--accent);
+}
+.lab-title button {
+  margin-left: auto;
+  gap: 7px;
+  border-radius: 7px;
+  font-size: 14px;
+  min-height: 34px;
+  padding: 0 9px;
+}
+.lab-title button:hover,
+.skill-command button:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+.skill-command {
+  gap: 14px;
+  margin: 26px var(--pad) 0;
+  line-height: 1.5;
+  background: var(--base);
+  padding: 10px 12px 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.skill-command > svg {
+  color: var(--mint);
+}
+.skill-command code {
+  flex: 1;
+  min-width: 0;
+  font: 500 clamp(13px, 1.08vw, 16px)/1.6 var(--mono);
+  color: var(--muted);
+  word-break: normal;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.skill-command strong {
+  color: var(--fg);
+  font-weight: 550;
+}
+.skill-command button {
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  color: var(--accent);
+  background: var(--active);
+  font-weight: 585;
+}
+.copy-response:not(:empty) {
+  margin: 12px var(--pad) 0;
+  color: var(--mint);
+  font-size: 14px;
+}
+.lab-map {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(42px, 0.52fr) 112px minmax(42px, 0.52fr) minmax(220px, 1fr);
+  margin: 0 var(--pad);
+  padding-block: 40px;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.lab-map::before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(var(--hard) 0.8px, transparent 1px) center / 16px 16px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 73%);
+  opacity: 0.72;
+}
+.lab-files h3 {
+  font-size: clamp(16px, 1.23vw, 20px);
+  line-height: 1.37;
+  gap: 9px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.lab-files h3 svg {
+  color: var(--accent);
+}
+.lab-files p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 20px;
+  line-height: 1.55;
+}
+.lab-files p span {
+  font: 500 12px var(--mono);
+}
+.doc-row,
+.target-row {
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  padding: 9px 15px;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+  min-height: 64px;
+  transition:
+    background-color 0.22s,
+    border-color 0.22s;
+}
+.doc-row > svg:first-child {
+  color: var(--soft);
+}
+.lab-files label,
+.lab-teams label,
+.skill-lab input {
+  cursor: pointer;
+}
+.doc-row + .doc-row,
+.target-row + .target-row {
+  margin-top: 8px;
+}
+.doc-row b,
+.target-row b {
+  display: block;
+  font-size: 15px;
+  font-weight: 610;
+  color: var(--fg);
+}
+.doc-row b {
+  font: 550 clamp(12px, 0.98vw, 14px)/1.55 var(--mono);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.lab-map label:hover {
+  border-color: var(--accent);
+}
+.lab-map label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.doc-row > svg:last-child,
+.skill-lab input {
+  margin: 0 0 0 auto;
+  accent-color: var(--fill);
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--mint);
+}
+.target-row i,
+.hub {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.target-row i {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--base);
+  color: var(--accent);
+}
+html:not(.light) .target-row:first-child i {
+  color: #dfb1ff;
+}
+.target-row:nth-child(2) i {
+  color: var(--mint);
+}
+.lab-map label:has(:checked) {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+  background: color-mix(in srgb, var(--active) 54%, var(--surface));
+}
+.lab-switch {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 88px;
+}
+.hub {
+  width: 82px;
+  height: 82px;
+  position: relative;
+  border-radius: 50%;
+  background: var(--active);
+  color: var(--accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 0 0 10px color-mix(in srgb, var(--active) 50%, transparent),
+    0 0 0 11px var(--hard);
+  transition:
+    box-shadow 0.3s var(--ease),
+    color 0.2s,
+    background-color 0.2s;
+}
+.hub svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.5;
+}
+.lab-lines {
+  height: 210px;
+  width: 100%;
+  overflow: visible;
+}
+.lab-lines path {
+  stroke-width: 1.55px;
+  fill: none;
+  stroke: var(--hard);
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.35s;
+}
+.lab-lines path + path {
+  display: none;
+}
+.skill-lab[data-enabled='true'] .lab-lines .linked path:first-child {
+  stroke: var(--accent);
+}
+.skill-lab[data-enabled='true'] .lab-lines .linked path + path {
+  display: block;
+  stroke: var(--fg);
+  stroke-width: 2.5px;
+  stroke-dasharray: 5px 24px;
+}
+.skill-lab[data-linked='false'] .hub {
+  box-shadow:
+    0 0 0 1px var(--hard),
+    0 0 0 10px var(--raised);
+  background: var(--surface);
+  color: var(--muted);
+}
+.skill-power {
+  position: absolute;
+  top: calc(100% + 19px);
+  font-size: 14px;
+  font-weight: 570;
+  line-height: 1.25;
+  gap: 8px;
+  border-radius: 8px;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--soft);
+  min-height: 40px;
+  padding: 5px 7px;
+}
+.skill-power:hover {
+  background: var(--hover);
+}
+.skill-power i {
+  position: relative;
+  border-radius: 22px;
+  width: 32px;
+  height: 18px;
+  background: var(--hard);
+  flex-shrink: 0;
+}
+.skill-power i:after {
+  position: absolute;
+  content: '';
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fg);
+  transition: transform 0.22s var(--ease);
+}
+.skill-power[aria-checked='true'] i {
+  background: var(--fill);
+}
+.skill-power[aria-checked='true'] i:after {
+  transform: translateX(14px);
+  background: var(--ink);
+}
+.lab-result {
+  border-top: 1px solid var(--line);
+  padding: 20px var(--pad);
+  gap: 16px;
+  justify-content: space-between;
+  min-height: 94px;
+  background: var(--raised);
+}
+.lab-result b {
+  display: block;
+  line-height: 1.45;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.lab-result span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.character-count {
+  position: absolute;
+  width: max-content;
+  bottom: calc(100% + 12px);
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.38;
+  white-space: nowrap;
+}
+.character-count span {
+  color: var(--soft);
+  font-size: 13px;
+}
+.character-count strong {
+  color: var(--accent);
+  font-weight: 655;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+}
+:lang(en) .character-count strong {
+  font-size: 18px;
+}
+.skill-lab noscript p {
+  font-size: 14px;
+  padding: 12px var(--pad);
+}
+.skill-notes {
+  align-items: start;
+  margin-top: 39px;
+}
+.skill-notes h3 {
+  font-size: 20px;
+  font-weight: 650;
+  gap: 12px;
+  letter-spacing: -0.028em;
+}
+.skill-notes p {
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+.skill-screen {
+  gap: 8px;
+  min-height: 32px;
+  flex-shrink: 0;
+  width: max-content;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 570;
+}
+.skill-screen:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1040px) {
+  .lab-map {
+    grid-template-columns: minmax(250px, 1fr) 0.35fr 98px 0.35fr minmax(190px, 1fr);
+  }
+  .target-row,
+  .doc-row {
+    gap: 9px;
+    padding-inline: 11px;
+  }
+  .lab-switch {
+    height: 78px;
+  }
+  .hub {
+    width: 72px;
+    height: 72px;
+  }
+  .lab-title {
+    gap: 10px;
+  }
+  .skill-command {
+    gap: 8px;
+  }
+  .skill-command button span {
+    display: none;
+  }
+  .skill-command button {
+    padding: 9px;
+  }
+  .character-count {
+    gap: 0;
+  }
+}
+@media (max-width: 810px) {
+  .skill-heading {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .skill-heading br {
+    display: none;
+  }
+  .skill-heading h2 {
+    max-width: 18em;
+  }
+  .skill-heading p {
+    max-width: 38em;
+  }
+  .skill-lab {
+    --pad: 16px;
+  }
+  .lab-map {
+    grid-template-columns: minmax(190px, 1fr) 50px minmax(180px, 1fr);
+    padding-block: 18px;
+    column-gap: 6px;
+  }
+  .lab-files,
+  .lab-teams {
+    grid-row: 2;
+  }
+  .lab-files {
+    grid-column: 1;
+  }
+  .lab-teams {
+    grid-column: 3;
+  }
+  .lab-switch {
+    grid-row: 1;
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    height: auto;
+    gap: 12px;
+    margin: 0 0 10px;
+  }
+  .skill-power {
+    position: static;
+    gap: 9px;
+    padding: 0 5px;
+    margin-left: auto;
+  }
+  .incoming,
+  .hub {
+    display: none;
+  }
+  .outgoing {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .lab-map::before {
+    display: none;
+  }
+  .lab-title {
+    font-size: 12px;
+    padding-block: 12px;
+  }
+  .lab-title strong {
+    font-size: 15px;
+  }
+  .lab-title button {
+    font-size: 13px;
+  }
+  .skill-command {
+    margin-top: 16px;
+    padding: 9px 12px;
+  }
+  .skill-command code {
+    font-size: 12px;
+  }
+  .skill-notes {
+    gap: 25px;
+  }
+  .lab-result b {
+    font-size: 15px;
+  }
+  .lab-result span {
+    font-size: 13px;
+  }
+  .character-count {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+  .character-count strong {
+    font-size: 18px;
+  }
+  .lab-files h3 {
+    font-size: 15px;
+  }
+  .lab-files p {
+    font-size: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .skill-heading h2 br {
+    display: block;
+  }
+  .skill-lab {
+    margin-top: 22px;
+    border-radius: 14px;
+    --pad: 14px;
+  }
+  .lab-title {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+  }
+  .lab-title button {
+    grid-column: 2;
+    grid-row: 1/3;
+    padding: 0 3px;
+  }
+  .skill-command {
+    padding: 10px;
+    align-items: flex-start;
+  }
+  .skill-command > svg {
+    display: none;
+  }
+  .lab-map {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-block: 17px;
+  }
+  .lab-files {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 4px;
+  }
+  .lab-files h3 {
+    column-gap: 6px;
+    font-size: 15px;
+    grid-column: 1/-1;
+  }
+  .lab-files p {
+    font-size: 12px;
+    margin: 4px 0 10px;
+    grid-column: 1/-1;
+  }
+  .lab-files p span {
+    font-size: 11px;
+  }
+  .doc-row {
+    grid-column: 1/-1;
+    padding-block: 6px;
+    min-height: 48px;
+  }
+  .doc-row b {
+    font-size: 12px;
+  }
+  .doc-row + .doc-row {
+    margin-top: 6px;
+  }
+  .lab-lines {
+    display: none;
+  }
+  .lab-switch {
+    margin: 0;
+    padding-block: 6px;
+    border-block: 1px solid var(--line);
+  }
+  .hub {
+    display: grid;
+    width: 29px;
+    height: 29px;
+    box-shadow: none !important;
+    border-radius: 7px;
+  }
+  .hub svg {
+    width: 19px;
+    height: 19px;
+  }
+  .target-row {
+    display: flex;
+    min-height: 44px;
+    font-size: 13px;
+    padding-block: 7px;
+    line-height: 1.4;
+  }
+  .target-row i {
+    width: 25px;
+    height: 25px;
+  }
+  .target-row i svg {
+    width: 17px;
+    height: 17px;
+  }
+  .target-row b {
+    font-size: 14px;
+  }
+  .target-row span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1px 9px;
+  }
+  .target-row + .target-row {
+    margin-top: 6px;
+  }
+  .skill-power {
+    order: 2;
+    min-height: 34px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .lab-switch {
+    gap: 8px;
+  }
+  .character-count span {
+    font-size: 12px;
+  }
+  .skill-screen {
+    margin-top: 0;
+    font-size: 14px;
+  }
+  .lab-result {
+    padding-block: 13px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    line-height: 1.45;
+  }
+  .character-count {
+    order: 1;
+    flex-wrap: wrap;
+    gap: 0 5px;
+    white-space: normal;
+  }
+  .lab-result b {
+    font-size: 14px;
+  }
+  .character-count strong,
+  :lang(en) .character-count strong {
+    font-size: 16px;
+  }
+  .skill-notes {
+    grid-template-columns: 1fr;
+    margin-top: 25px;
+  }
+  .skill-notes h3 {
+    font-size: 18px;
+  }
+  .skill-notes p {
+    font-size: 15px;
+    margin-top: 4px;
+  }
+}
+@media (max-width: 420px) {
+  .lab-map .hub {
+    display: none;
+  }
+  .character-count {
+    gap: 1px 5px;
+    line-height: 1.28;
+  }
+  .lab-switch {
+    gap: 4px;
+  }
+}
+@media (max-width: 355px) {
+  .character-count {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@keyframes transfer {
+  from {
+    stroke-dashoffset: 87px;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrived {
+    animation: lift 0.52s var(--ease) both;
+  }
+  .arrived .lab-lines .linked path + path {
+    animation: transfer 1.25s linear 2;
+  }
+  .lab-map label:active {
+    transform: translateY(1px);
+  }
+  .arrived .target-row {
+    animation: lift 0.44s var(--ease) 0.13s both;
+  }
+  .arrived .target-row:nth-child(2) {
+    animation-delay: 0.19s;
+  }
+  .arrived .target-row:nth-child(3) {
+    animation-delay: 0.25s;
+  }
+}

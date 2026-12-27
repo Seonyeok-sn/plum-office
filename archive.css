@@ -1,0 +1,115 @@
+#bottom[hidden] {
+  display: none !important;
+}
+.archive-group {
+  padding: 4px 0 14px;
+}
+.archive-group + .archive-group {
+  border-top: 1px solid var(--line, #33363e);
+  padding-top: 16px;
+}
+.archive-group h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.archive-group h3 small {
+  color: var(--weak);
+  font-size: 12.5px;
+  padding-left: 8px;
+  font-weight: 500;
+}
+.archive-group p,
+.archive-feed > p {
+  color: var(--weak);
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 6px 0 10px;
+}
+.archive-group label,
+.archive-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.archive-group label input[type='checkbox'] {
+  width: auto;
+  flex: none;
+  accent-color: #82a9f9;
+}
+.archive-group label {
+  font-size: 13px;
+  padding: 6px 0;
+}
+.archive-actions {
+  margin-top: 13px;
+  flex-wrap: wrap;
+}
+.archive-group p.archive-notice {
+  color: #e4bb89;
+}
+.archive-list {
+  padding: 6px 12px;
+  background: #17191f;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.archive-list li {
+  padding: 5px 0;
+}
+.archive-feed details {
+  padding: 11px 13px;
+  background: #23262c;
+  border-radius: 8px;
+}
+.archive-feed summary {
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #c1c9d8;
+  overflow-wrap: anywhere;
+}
+.archive-feed summary b {
+  color: #f0f2f5;
+}
+.archive-feed summary .symbol {
+  vertical-align: middle;
+  margin: 0 4px;
+}
+.archive-feed pre,
+.archive-content pre {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+#side .data-button {
+  margin-bottom: 0;
+}
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #91b2ff;
+  outline-offset: -2px;
+}
+#dialog .modalHead h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#dialog .modalHead .icon {
+  flex: none;
+}
+
+.resume-prompts details + details {
+  margin-top: 6px;
+}
+.resume-prompts pre {
+  font-family: var(--pl-code);
+  font-size: 12px;
+}
+#dialog .modalBody .resume-prompts {
+  max-height: calc(45dvh - 62px);
+  overflow: auto;
+}
+#right .ceoActions {
+  flex-wrap: wrap;
+}

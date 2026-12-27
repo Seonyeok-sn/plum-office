@@ -1,0 +1,228 @@
+#destination:empty,
+#context label[hidden] {
+  display: none;
+}
+#destination {
+  margin: 0 2px 7px;
+  min-width: 0;
+}
+.destination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.destination .where {
+  padding: 5px 8px 5px 6px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 12.5px;
+  color: #aabbdc;
+  border-radius: 7px;
+  gap: 7px;
+  background: #7fa3ff12;
+  white-space: nowrap;
+}
+.where svg {
+  flex-shrink: 0;
+  color: #8daffb;
+}
+.where b {
+  color: #e2e9fa;
+  font-weight: 600;
+  max-width: 36ch;
+}
+.destination small {
+  font-size: 12px;
+  color: #abb3c0;
+  white-space: nowrap;
+}
+.where:hover,
+.roomChoice:hover {
+  background: #789cf224;
+}
+.roomCommand .where {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+.roomCommand .textbtn {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 12px;
+}
+.roomCommand .firstWork {
+  overflow-wrap: anywhere;
+  color: #dce2ed;
+}
+.conversation.recoverRoom {
+  width: min(100%, 820px);
+  padding-top: 0;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 10px;
+}
+.recoverRoom small {
+  color: var(--pl-muted, #a2a6ad);
+  font-size: 12px;
+}
+@media (max-width: 720px) {
+  .roomCommand:not(.fullDest) {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .roomCommand .where b {
+    max-width: 19ch;
+  }
+}
+.fullDest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #ffffff13;
+  margin: 0 0 12px;
+}
+.fullDest .askAI {
+  margin-left: auto;
+  color: #adbee3;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.fullDest p {
+  order: 3;
+  flex-basis: 100%;
+  font-size: 13px;
+  color: #afb8ca;
+  margin: 2px 5px 0;
+  line-height: 1.5;
+}
+.fullDest > .tag {
+  margin-top: 6px;
+}
+.routingInfo {
+  border-left: 2px solid #88acfa;
+  background: #7a9eff10;
+  padding: 13px 15px;
+  border-radius: 2px 9px 9px 2px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.routingInfo p {
+  margin: 6px 0;
+}
+.routingInfo label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.routingInfo label input {
+  width: auto;
+  accent-color: #8fb3ff;
+}
+.routingInfo .textbtn {
+  display: inline-flex;
+  margin-left: 8px;
+}
+.roomChoice {
+  width: 100%;
+  align-items: center;
+  text-align: left;
+  padding: 11px 13px;
+  gap: 14px;
+  border-radius: 9px;
+  color: #c9d0dc;
+}
+.roomChoice > span:not(.idx) {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.roomChoice b {
+  font-weight: 590;
+  font-size: 14px;
+}
+.roomChoice small,
+.taskrow .cat {
+  color: #a3aebb;
+  font-size: 12px;
+}
+.roomChoice svg {
+  color: #99a6bb;
+}
+.roomChoice.chosen {
+  background: #7ca6ff1f;
+  color: #a5c1ff;
+}
+.roomChoice.chosen svg {
+  color: #8cb2ff;
+}
+.taskrow.willMove {
+  color: #d3e1ff;
+  box-shadow: inset 0 0 0 1px #779ff442;
+  background: #7ca5ff0b;
+}
+.taskrow.willMove svg {
+  color: #91b3ff;
+}
+.destMark {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 4px;
+  margin-left: auto;
+  color: #a3bfff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.taskrow .cat {
+  margin-left: auto;
+  font-size: 11px;
+  flex: none;
+}
+#tool .turnList {
+  color: #a8bde2;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  gap: 5px;
+}
+#tool .crumb {
+  min-width: 0;
+}
+#context[hidden] {
+  display: none;
+}
+.roomChoice .idx {
+  font-size: 12px;
+  color: #9cb6ef;
+}
+@media (min-width: 681px) {
+  .fullDest:has(.askAI) .where {
+    max-width: calc(100% - 134px);
+  }
+}
+@media (max-width: 1050px) {
+  #version {
+    max-width: 92px;
+  }
+}
+@media (max-width: 680px) {
+  #tool #version {
+    display: none;
+  }
+  .destination small {
+    display: none;
+  }
+  .destination .where {
+    font-size: 12px;
+  }
+  #context {
+    flex-wrap: wrap;
+  }
+}

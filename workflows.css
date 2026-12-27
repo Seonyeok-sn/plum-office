@@ -1,0 +1,243 @@
+.wf-dialog {
+  width: min(94vw, 760px);
+}
+.wf-note {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--weak);
+  margin: 10px 0 14px;
+}
+.wf-name {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.wf-item,
+.wf-use,
+.wf-deps,
+.wf-step,
+.wf-empty {
+  display: flex;
+  align-items: center;
+}
+.wf-item {
+  gap: 8px;
+  border-top: var(--border);
+  padding: 7px 0;
+}
+.wf-use {
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 9px;
+  gap: 5px;
+}
+.wf-item .cut,
+.wf-step {
+  max-width: 100%;
+}
+.wf-empty,
+.wf-row {
+  background: #ffffff08;
+  padding: 16px;
+  border-radius: 12px;
+}
+.wf-empty {
+  margin-top: 18px;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--weak);
+  text-align: center;
+}
+.wf-empty b,
+.flows > svg:first-child {
+  color: var(--blue);
+}
+.wf-row {
+  margin: 10px 0;
+  padding: 12px;
+}
+.wf-grid {
+  display: grid;
+  grid-template-columns: 18px 1fr 1.4fr 1.25fr 0.8fr 28px;
+  align-items: end;
+  gap: 7px;
+}
+.wf-grid strong {
+  padding: 0 0 8px;
+  color: var(--blue);
+}
+.wf-grid label span {
+  display: block;
+  color: var(--weak);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.wf-grid select {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.wf-deps {
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  margin: 12px 0 0 24px;
+  font-size: 12px;
+}
+.wf-deps span {
+  color: var(--weak);
+}
+.wf-deps label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.wf-deps input[type='checkbox'] {
+  width: auto;
+}
+.wf-trace {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.wf-trace button {
+  width: 100%;
+  padding: 11px 13px;
+  margin-bottom: 3px;
+  border-radius: 9px;
+}
+.wf-trace .wf-picked {
+  background: #7aa2ff1a;
+  box-shadow: inset 3px 0 #7aa2ff;
+}
+.wf-step {
+  flex-direction: column;
+  align-items: start;
+  gap: 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.wf-feed .stephead {
+  flex-wrap: wrap;
+}
+.wf-feed .by > b {
+  flex: 1;
+}
+.wf-feed .floor-inline {
+  min-height: 300px;
+}
+@media (max-width: 700px) {
+  .wf-grid {
+    grid-template-columns: 18px 1fr 1.2fr 28px;
+  }
+  .wf-grid label:nth-of-type(3) {
+    grid-column: 2;
+  }
+  .wf-grid button {
+    grid-row: 1;
+    grid-column: 4;
+  }
+  .wf-name {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wf-item {
+    gap: 4px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    padding: 9px 0;
+  }
+  .wf-item .wf-use {
+    grid-column: 1/-1;
+    padding: 6px 3px;
+    text-align: left;
+  }
+  .wf-item .icon {
+    width: 36px;
+    height: 34px;
+  }
+  .wf-trace button {
+    flex-wrap: wrap;
+  }
+  .wf-item .tag {
+    justify-self: start;
+    margin-left: 3px;
+  }
+}
+
+.wf-use .cut {
+  white-space: normal;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.wf-use,
+.wf-name input {
+  min-width: 0;
+}
+.wf-outline {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  font-size: 13px;
+}
+.wf-outline li {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  padding: 11px 2px;
+  border-top: var(--border);
+  overflow-wrap: anywhere;
+}
+.wf-outline li div:last-child {
+  text-align: right;
+  margin-left: auto;
+  color: var(--blue);
+}
+.wf-outline small,
+.wf-import summary small {
+  display: block;
+  color: var(--weak);
+  font-size: 12px;
+  line-height: 1.55;
+  margin-top: 4px;
+}
+.wf-import {
+  background: #ffffff08;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.wf-import summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.wf-import summary small {
+  margin-left: 16px;
+}
+.wf-import .wf-outline {
+  margin-top: 10px;
+}
+.wf-import .wf-outline li:last-child {
+  padding-bottom: 0;
+}
+@media (max-width: 450px) {
+  .wf-outline li {
+    display: block;
+  }
+  .wf-outline li div:last-child {
+    display: flex;
+    text-align: left;
+    align-items: baseline;
+    gap: 5px 10px;
+    flex-wrap: wrap;
+  }
+  .wf-name input {
+    width: 100%;
+  }
+  .wf-item .wf-use {
+    padding-left: 0;
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://raw.githubusercontent.com; frame-src 'self' about:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Plum Office</title>
+    <link rel="icon" href="brand.ico" />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="office.css" />
+    <script defer src="i18n.js"></script>
+    <script defer src="sources.js"></script>
+    <script defer src="office-plan.js"></script>
+    <script defer src="brief.js"></script>
+    <script defer src="floor.js"></script>
+    <script defer src="community.js"></script>
+    <script defer src="skill-store.js"></script>
+    <script defer src="skill-sources.js"></script>
+    <script defer src="skill-library.js"></script>
+    <script defer src="planner.js"></script>
+    <script defer src="pipeline.js"></script>
+    <script defer src="director.js"></script>
+    <script defer src="executive.js"></script>
+    <script defer src="executive-view.js"></script>
+    <script defer src="dispatch.js"></script>
+    <script defer src="blocks.js"></script>
+    <script defer src="studio.js"></script>
+    <script defer src="kit.js"></script>
+    <script defer src="rooms.js"></script>
+    <script defer src="concierge.js"></script>
+    <script defer src="usage-core.js"></script>
+    <script defer src="cost-core.js"></script>
+    <script defer src="cost-view.js"></script>
+    <script defer src="usage.js"></script>
+    <script defer src="connections.js"></script>
+    <script defer src="workflow-core.js"></script>
+    <script defer src="workflows.js"></script>
+    <script defer src="archive-core.js"></script>
+    <script defer src="archive.js"></script>
+    <script defer src="approval.js"></script>
+    <script defer src="recovery.js"></script>
+    <script defer src="office.js"></script>
+    <script defer src="skills.js"></script>
+    <script defer src="skill-manager.js"></script>
+    <script defer src="actions.js"></script>
+    <link rel="stylesheet" href="blocks.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="rooms.css" />
+    <link rel="stylesheet" href="usage.css" />
+    <link rel="stylesheet" href="sources.css" />
+    <link rel="stylesheet" href="cost.css" />
+    <link rel="stylesheet" href="floor.css" />
+    <link rel="stylesheet" href="brief.css" />
+    <link rel="stylesheet" href="executive.css" />
+    <link rel="stylesheet" href="connections.css" />
+    <link rel="stylesheet" href="workflows.css" />
+    <link rel="stylesheet" href="archive.css" />
+    <link rel="stylesheet" href="skills.css" />
+    <link rel="stylesheet" href="skill-manager.css" />
+  </head>
+  <body class="plum-ui">
+    <header id="bar"></header>
+    <div id="layout">
+      <aside id="side" aria-label="업무와 팀 목록"></aside>
+      <button id="shade" tabindex="-1" hidden data-do="sidebar" aria-label="목록 닫기"></button>
+      <main id="office">
+        <div id="tool"></div>
+        <div id="panels">
+          <section id="center" aria-label="요청과 배정">
+            <div id="feed"></div>
+            <div id="bottom">
+              <div id="destination"></div>
+              <div id="context"></div>
+              <div id="compose">
+                <div id="clips"></div>
+                <textarea
+                  id="ask"
+                  rows="2"
+                  aria-label="CEO에게 요청"
+                  maxlength="32000"
+                  placeholder="CEO에게 업무를 요청하세요"
+                ></textarea>
+                <div id="controls"></div>
+              </div>
+            </div>
+          </section>
+          <section id="right" aria-label="결과물과 실행 설정"></section>
+        </div>
+      </main>
+      <button id="closeBrief" type="button" aria-label="요약 가리기" hidden></button>
+      <aside id="brief" aria-label="업무 요약" hidden></aside>
+    </div>
+    <div id="status"></div>
+    <dialog id="connections" aria-labelledby="connectTitle"></dialog>
+    <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+    <dialog id="meter" aria-labelledby="usageTitle"></dialog>
+    <dialog id="building" aria-label="사무실 현황"></dialog>
+    <div id="notice" role="status" hidden></div>
+    <input hidden id="archiveFile" type="file" accept=".json,application/json" />
+    <input hidden id="attachment" type="file" accept=".txt,.md,.csv,.json,.log,text/plain" />
+  </body>
+</html>

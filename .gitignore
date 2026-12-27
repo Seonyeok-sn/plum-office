@@ -1,0 +1,42 @@
+# Build, test and package output
+/node_modules/
+/.checks/
+/dist/
+/screens/
+/runtime/
+/host/test-*/
+/host/.smoke-*/
+/host/.build-*/
+/playwright-report/
+/test-results/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.sha256
+*.log
+
+# Local profiles, CLI configuration and user exports
+/.codex/
+/.claude/
+/.agy/
+/.antigravity/
+/WebView2/
+/User Data/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+auth.json
+credentials.json
+plum-office*.json
+result.md
+*.local
+*.local.*
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

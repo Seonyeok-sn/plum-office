@@ -1,0 +1,53 @@
+name: Plum Office checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install pinned package manager
+        run: npm install --global pnpm@11.25.0 --ignore-scripts
+      - name: Restore locked test tools
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Prepare a browser when Edge is missing
+        shell: pwsh
+        run: |
+          $edge = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft/Edge/Application/msedge.exe'
+          if (!(Test-Path -LiteralPath $edge)) { pnpm exec playwright install chromium }
+      - name: Check public files in the checkout
+        run: node --test release-files.test.cjs
+      - name: Prepare WebView2 on the disposable GitHub-hosted runner
+        shell: pwsh
+        run: |
+          $machine = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft/EdgeWebView/Application'
+          $user = Join-Path $env:LOCALAPPDATA 'Microsoft/EdgeWebView/Application'
+          if (!(Test-Path -LiteralPath $machine) -and !(Test-Path -LiteralPath $user)) {
+            $installer = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebview2Setup.exe'
+            Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $installer -TimeoutSec 90
+            $sig = Get-AuthenticodeSignature -LiteralPath $installer
+            if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch '(^|,\s*)O=Microsoft Corporation(,|$)') {
+              throw 'Invalid Microsoft WebView2 installer signature'
+            }
+            $proc = Start-Process -FilePath $installer -ArgumentList '/silent','/install' -Wait -PassThru -WindowStyle Hidden
+            if ($proc.ExitCode -ne 0) { throw "WebView2 installation failed ($($proc.ExitCode))" }
+          }
+      - name: Test clean source and extracted Windows package
+        run: pnpm verify:release
+      - name: Verify source-only website and downloads
+        shell: pwsh
+        run: ./scripts/package-site.ps1 -SourceOnly

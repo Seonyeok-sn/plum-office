@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1005" height="174" viewBox="0 -2 335 58" role="img" aria-label="Plum Office">
+  <title>Plum Office</title>
+  <g transform="translate(-9 -7) scale(.26)"><path fill="#446abd" d="M38 169 66 155 128 187 190 155 218 169 128 216Z"/><path fill="#6591ed" d="M38 128 66 114 128 146 190 114 218 128 128 175Z"/><path fill="#90b6ff" d="M128 40 218 87 128 134 38 87Z"/></g>
+  <g fill="none" stroke="#f1f5ff" stroke-width="7.1" stroke-linejoin="round">
+    <path d="M61.6 46V10.1h11.2C89 10.1 89 32.2 72.8 32.2H62"/>
+    <path d="M93.2 6.1V46"/>
+    <path d="M103.7 18v16.6c0 12.8 18 11.6 18-1.4M121.7 18v28"/>
+    <path d="M132.4 18v28m0-16.5c0-12.1 16.6-13.2 16.6-.6V46m0-16.5c0-12.3 16.7-13.2 16.7-.6V46"/>
+    <ellipse cx="201.7" cy="26.4" rx="15.3" ry="16.7"/>
+    <path d="M227.7 46V17q0-9.8 10.8-7.6m-16.6 12h17.3M247.6 46V17q0-9.8 10.7-7.6m-16.5 12h16.6M265.4 18v28"/>
+    <path d="M295.7 27c-2.5-9.9-20.1-9.2-20.1 5.1s17.4 15 20.2 5.1" stroke-width="6.9"/>
+    <path d="M304.3 31.6h21.3c0-15.4-21.7-16.2-21.7.5 0 13.1 16.2 15.4 21.1 5.9" stroke-width="6.6"/>
+  </g>
+  <circle cx="265.4" cy="9.7" r="4" fill="#8eb3ff"/>
+</svg>

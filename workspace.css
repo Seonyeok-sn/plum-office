@@ -1,0 +1,170 @@
+:where(.plum-ui) {
+  color-scheme: dark;
+  --pl-base: #141518;
+  --pl-chrome: #111216;
+  --pl-work: #16181d;
+  --pl-panel: #1e2024;
+  --pl-well: #16181c;
+  --pl-hover: #25272c;
+  --pl-raised: #2b2d32;
+  --pl-ink: #e7e7e4;
+  --pl-soft: #a2a6ad;
+  --pl-blue: #7aa2ff;
+  --pl-on-blue: #0c1424;
+  --pl-green: #6cc39a;
+  --pl-amber: #e0a36c;
+  --pl-red: #f0797e;
+  --pl-line: rgb(231 231 228 / 0.14);
+  --pl-tint: rgb(231 231 228 / 0.05);
+  --pl-lift: rgb(231 231 228 / 0.09);
+  --pl-focus: rgb(122 162 255 / 0.13);
+  --pl-shadow: 0 1px 2px #0008, 0 2px 8px #0005;
+  --pl-floating: 0 2px 4px rgb(0 0 0 / 0.55), 0 8px 22px rgb(0 0 0 / 0.4);
+  --pl-side: linear-gradient(165deg, #2d3547, #242831 46%, #24262a);
+  --pl-unit: 4px;
+  --pl-radius: 12px;
+  --pl-frame: 18px;
+  --pl-sans: system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  --pl-code: ui-monospace, Consolas, monospace;
+  background: var(--pl-base);
+  color: var(--pl-ink);
+  font: 400 14px/1.5 var(--pl-sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.plum-ui :where(*, *:before, *:after) {
+  box-sizing: border-box;
+}
+.plum-ui [hidden] {
+  display: none !important;
+}
+.plum-ui :where(button, a, textarea, select, input) {
+  color: inherit;
+  font: inherit;
+}
+.plum-ui :where(a, button, select, summary) {
+  cursor: pointer;
+}
+.plum-ui :where(button, a) {
+  touch-action: manipulation;
+}
+.plum-ui :focus-visible {
+  outline: 2px solid var(--pl-blue);
+  outline-offset: 2px;
+}
+.plum-ui .pl-panel {
+  background: var(--pl-panel);
+  border-radius: var(--pl-frame);
+  box-shadow: var(--pl-floating);
+}
+.plum-ui .pl-toc {
+  background: var(--pl-side);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 26px 14px 22px;
+  min-width: 0;
+}
+.plum-ui .pl-title {
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 750;
+  margin: 0;
+}
+.plum-ui .pl-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--pl-soft);
+}
+.plum-ui .pl-row:hover {
+  color: var(--pl-ink);
+  background: var(--pl-tint);
+}
+.plum-ui .pl-row[aria-current='page'] {
+  background: var(--pl-panel);
+  color: var(--pl-ink);
+  box-shadow: var(--pl-shadow);
+}
+.plum-ui .pl-group {
+  padding: 12px 14px;
+  background: var(--pl-tint);
+  border-radius: var(--pl-radius);
+}
+.plum-ui .pl-btn,
+.plum-ui .pl-tab,
+.plum-ui .pl-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  min-height: 34px;
+  border: 0;
+  padding: 0 16px;
+  font: 600 13px/1 var(--pl-sans);
+  border-radius: 99px;
+  color: var(--pl-ink);
+  background: var(--pl-lift);
+  text-decoration: none;
+  transition:
+    color 0.15s,
+    background-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.12s;
+}
+.plum-ui .pl-tab {
+  min-height: 27px;
+  padding: 0 12px;
+  font-size: 12px;
+  box-shadow: var(--pl-shadow);
+  color: var(--pl-soft);
+  background: var(--pl-panel);
+}
+.plum-ui :is(.pl-btn, .pl-tab):hover:not(:disabled) {
+  filter: brightness(1.18);
+}
+.plum-ui :is(.pl-btn, .pl-tab):active:not(:disabled) {
+  transform: translateY(1px);
+}
+.plum-ui :is(.pl-action, .pl-tab[aria-pressed='true']) {
+  background: var(--pl-blue);
+  color: var(--pl-on-blue);
+  box-shadow: var(--pl-shadow);
+}
+.plum-ui button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.plum-ui .pl-state {
+  --status: var(--pl-green);
+  padding: 4px 10px;
+  min-height: 22px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--status);
+  background: color-mix(in srgb, var(--status) 14%, transparent);
+}
+.plum-ui .pl-warn {
+  --status: var(--pl-amber);
+}
+.plum-ui .pl-error {
+  --status: var(--pl-red);
+}
+@media (pointer: coarse) {
+  .plum-ui :is(.pl-btn, .pl-tab, .pl-row) {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plum-ui :is(.pl-tab, .pl-btn, .pl-row) {
+    transition: none;
+  }
+}

@@ -1,0 +1,211 @@
+/* Interactive answers. Scope everything to a single rendered block. */
+.blk {
+  --blk-edge: rgb(205 219 244 / 0.1);
+  --blk-muted: #adb6c7;
+  font: 450 14px/1.55 var(--pl-sans, system-ui);
+  margin: 0.65rem 0 1.15rem;
+  background: #1c1f25;
+  border: 1px solid var(--blk-edge);
+  border-radius: 11px;
+  overflow: hidden;
+  max-width: 100%;
+  color: #e1e4eb;
+}
+.blk .blk-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 5px 8px 5px 13px;
+  font-size: 12px;
+  font-weight: 580;
+  color: var(--blk-muted);
+  background: #ffffff05;
+  border-bottom: 1px solid var(--blk-edge);
+}
+.blk .blk-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #b5ccff;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 560;
+  line-height: 1.45;
+  white-space: nowrap;
+  margin-left: auto;
+}
+.blk .blk-bar > span {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.blk .blk-scroller,
+.blk pre {
+  overflow: auto;
+  max-height: clamp(235px, 50vh, 540px);
+  overscroll-behavior-x: contain;
+}
+.blk :is(.blk-scroller, pre, button, input):focus-visible {
+  outline: 2px solid #7fa9ff;
+  outline-offset: -2px;
+}
+.blk table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 13.5px;
+  line-height: 1.48;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+}
+.blk :is(th, td) {
+  max-width: 26em;
+  min-width: 5em;
+  border-bottom: 1px solid var(--blk-edge);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.blk .blk-left {
+  text-align: left;
+}
+.blk .blk-right {
+  text-align: right;
+}
+.blk .blk-center {
+  text-align: center;
+}
+.blk th {
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #282c34;
+}
+.blk th button {
+  color: #e3e7ee;
+  padding: 9px 11px;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  text-align: inherit;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 0;
+}
+.blk th button span {
+  flex: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.blk th svg {
+  fill: #798497;
+  flex: none;
+}
+.blk th[aria-sort] button {
+  color: #acc8ff;
+  background: rgb(122 162 255 / 0.09);
+}
+.blk th[aria-sort='ascending'] path:first-child,
+.blk th[aria-sort='descending'] path:last-child {
+  fill: #a9c6ff;
+}
+.blk th[aria-sort='ascending'] path:last-child,
+.blk th[aria-sort='descending'] path:first-child {
+  fill: #52617c;
+}
+.blk td {
+  padding: 10px 12px;
+}
+.blk tbody tr:last-child td {
+  border-bottom: 0;
+}
+.blk tbody tr:hover {
+  background: rgb(122 162 255 / 0.06);
+}
+.blk pre {
+  margin: 0;
+  padding: 14px 16px;
+  font: 13px/1.67 var(--pl-code, monospace);
+  background: #181b20;
+  tab-size: 4;
+}
+.blk pre code {
+  white-space: pre;
+  color: #d2def4;
+  font: inherit;
+}
+.blk.blk-check .blk-bar {
+  color: #a6dcbf;
+}
+.blk-check progress {
+  margin-left: auto;
+  margin-right: 6px;
+  display: block;
+  appearance: none;
+  width: 76px;
+  height: 4px;
+  border: 0;
+  background: #39404a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.blk-check progress::-webkit-progress-bar {
+  background: #39404a;
+}
+.blk-check progress::-webkit-progress-value {
+  background: #76c6a1;
+  border-radius: 8px;
+}
+.blk-check progress::-moz-progress-bar {
+  background: #76c6a1;
+}
+.blk-check label {
+  display: flex;
+  align-items: start;
+  gap: 11px;
+  min-height: 42px;
+  cursor: pointer;
+  padding: 11px 13px;
+  line-height: 1.55;
+}
+.blk-check label + label {
+  border-top: 1px solid var(--blk-edge);
+}
+.blk-check label:hover {
+  background: rgb(255 255 255 / 0.035);
+}
+.plum-ui .blk-check input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin: 3px 0 0;
+  accent-color: #79c9a4;
+}
+.blk-check label input:checked + span,
+.blk-check label input:checked + span b {
+  color: #9ea7b6;
+  text-decoration: line-through;
+  text-decoration-color: #909bacbd;
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .blk .blk-bar {
+    min-height: 42px;
+    padding-block: 2px;
+  }
+  .blk .blk-bar button,
+  .blk th button {
+    min-height: 38px;
+  }
+  .blk td {
+    padding: 9px 10px;
+  }
+  .blk-check label {
+    min-height: 44px;
+  }
+}

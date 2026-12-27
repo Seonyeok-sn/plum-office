@@ -1,0 +1,33 @@
+{
+  "name": "plum-office",
+  "version": "1.0.0-rc.4",
+  "description": "A bilingual desktop workspace for routing prompts, comparing drafts and tracking model use.",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=3 \"*.test.cjs\"",
+    "test:host": "pwsh -NoProfile -File host/build.ps1 -Test",
+    "package:windows": "pwsh -NoProfile -File host/package.ps1",
+    "package:mac": "python3 -I -X utf8 scripts/package-macos.py",
+    "verify:preview": "pwsh -NoProfile -File scripts/verify-release.ps1 -WithMac",
+    "test:windows": "pwsh -NoProfile -File host/test-first-run.ps1",
+    "format": "prettier --write \"*.js\" \"*.css\" \"*.test.cjs\" \"tests/*.cjs\" \"scripts/*.cjs\" index.html package.json .prettierrc.json \"docs/workflows.*.json\" \"site/*.cjs\" \"site/*.js\" \"site/*.css\" \"docs/measurements.json\" \"docs/outputs.json\"",
+    "format:check": "prettier --check \"*.js\" \"*.css\" \"*.test.cjs\" \"tests/*.cjs\" \"scripts/*.cjs\" index.html package.json .prettierrc.json \"docs/workflows.*.json\" \"site/*.cjs\" \"site/*.js\" \"site/*.css\" \"docs/measurements.json\" \"docs/outputs.json\"",
+    "check": "pnpm format:check && pnpm test",
+    "screenshots": "node scripts/screenshots.cjs && node scripts/output-screens.cjs",
+    "package:source": "pwsh -NoProfile -File scripts/package-source.ps1",
+    "verify:release": "pwsh -NoProfile -File scripts/verify-release.ps1",
+    "measurements": "node scripts/measurements.cjs",
+    "package:site": "pwsh -NoProfile -File scripts/package-site.ps1",
+    "test:site": "node scripts/test-site.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}

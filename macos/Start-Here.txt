@@ -1,0 +1,40 @@
+Plum Office for macOS   /   Preview
+English below
+
+macOS 14 이상  ·  Apple Silicon 및 Intel 맥
+
+1. ZIP을 모두 풀고 Plum Office.app을 응용 프로그램 폴더로 옮겨 여세요.
+   이 미리보기에는 Apple 개발자 ID 서명과 공증이 없습니다. macOS가 실행을 막을 수 있습니다.
+   그때는 보안 설정을 바꾸지 말고 같은 폴더의 Plum Office Web.html을 브라우저에서 여세요.
+2. 앱에서 사용할 CLI를 선택하세요. 연결하려면 이 Mac에 설치한 공식 Codex, Claude Code,
+   Antigravity CLI 중 하나에 먼저 직접 로그인하세요. Plum Office에 API 키를 입력하지 마세요.
+   설치가 감지되지 않으면 공식 네이티브 설치 경로와 로그인 여부를 확인하세요.
+3. 연결하지 않아도 직접 전달로 시작할 수 있어요. 단계별 지시문을 복사해 사용하는 AI에 보내고
+   답변을 붙여 넣으면 다음 팀에 전달됩니다. Web.html은 이 방식만 지원합니다.
+4. 실제 실행은 선택한 서비스의 사용량에 반영될 수 있습니다. 전송 전에 자료와 배정을 확인하세요.
+   대화와 작업 설정은 기기 안에 저장됩니다. 다른 기기나 버전으로 옮기기 전에 백업을 내보내세요.
+   웹 파일과 앱은 저장 공간을 공유하지 않습니다. 백업에 담긴 개인정보도 확인하세요.
+
+팀과 스킬 관리에서 설치 명령, GitHub 주소, 로컬 폴더 또는 SKILL.md를 열 수 있습니다.
+원문과 연결할 업무를 확인하세요. 동봉 코드와 터미널은 실행하지 않습니다.
+프로필에 저장한 스킬은 대화와 배정 백업에 포함되지 않습니다.
+
+macOS 14 or newer  ·  Apple silicon or Intel
+
+1. Extract the entire ZIP. Move Plum Office.app to Applications and open it.
+   This preview has an ad hoc signature, no Developer ID and no Apple notarization.
+   If macOS blocks it, keep your security settings and open Plum Office Web.html in your browser.
+2. For automatic runs, install a supported official, signed native CLI for Codex, Claude Code
+   or Antigravity. Sign in to it on this Mac. Enable only the services you want to use.
+   Never paste API keys into Plum Office.
+3. Manual handoff works without a CLI. Copy each step to your AI, then paste the response back
+   for the next team. The standalone web file only supports manual handoff.
+4. Review requests and attachments before sending. Runs may use your provider allowance.
+   This Mac stores local data. The app and standalone web file use separate storage.
+   Export a backup before switching devices or replacing the app. Keep your backup private.
+
+Apple · https://support.apple.com/en-us/102445
+
+Use Teams and skills to import a command, GitHub URL, local folder or SKILL.md.
+Review the files and scope first. Commands and bundled code never run.
+Installed skills stay in this profile and are excluded from chat and workflow exports.

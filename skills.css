@@ -1,0 +1,647 @@
+/* Teams and skills share the app's existing surface, focus and type tokens. */
+dialog.catalog {
+  width: min(1080px, 96vw);
+  height: min(728px, 92dvh);
+  max-height: 94dvh;
+  overflow: hidden;
+}
+.catalog .modalBody {
+  grid-template-columns: minmax(148px, 20%) minmax(170px, 24%) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.catalog .modalHead,
+.catalog .modalFoot {
+  background: #1b1d22;
+}
+.catalog .modalFoot {
+  min-height: 60px;
+}
+.catalog .modalFoot .pl-btn {
+  max-width: 62%;
+  overflow-wrap: anywhere;
+}
+.catalog .modalFoot #skillStatus {
+  margin-right: auto;
+  font-size: 12px;
+  color: #adb4c1;
+  line-height: 1.45;
+}
+.catalog .modalFoot #skillStatus.danger {
+  color: var(--pl-red);
+}
+.sk-bar,
+.sk-line,
+.sk-subhead,
+.sk-toggle,
+.sk-team-title,
+.sk-controls,
+.sk-tag,
+.sk-add,
+.sk-link,
+.sk-meta,
+.sk-result,
+.sk-bar label,
+.sk-info h5 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sk-bar {
+  grid-column: 1/-1;
+  gap: 10px;
+  background: #202329;
+  padding: 11px 16px;
+  border-bottom: var(--border);
+}
+.sk-bar label {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+.sk-bar label svg {
+  position: absolute;
+  left: 12px;
+  color: var(--weak);
+  pointer-events: none;
+}
+.plum-ui #skillQuery {
+  padding: 8px 12px 8px 38px;
+  width: 100%;
+  min-width: 0;
+}
+.plum-ui #skillFilter {
+  height: 36px;
+  padding-block: 0;
+  max-width: 145px;
+}
+.sk-tag {
+  justify-content: center;
+  padding: 0 12px;
+  height: 36px;
+  font-size: 13px;
+  color: var(--blue);
+  background: #293042;
+  border: 1px solid #a0bfff1a;
+}
+.sk-tag[aria-pressed='true'] {
+  border-color: var(--blue);
+}
+.sk-tag strong {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.sk-teams,
+#skillList {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: var(--border);
+  padding: 6px;
+  background: #181a1f;
+}
+.sk-teams nav,
+.sk-results,
+.catalog .teamInfo {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #464c57 transparent;
+}
+.sk-teams nav {
+  flex: 1;
+  padding: 2px;
+}
+.sk-teams .teamrow {
+  height: 36px;
+  font-size: 13px;
+  gap: 8px;
+  padding: 0 9px;
+  width: 100%;
+}
+.sk-teams .teamrow small,
+.sk-add small {
+  margin-left: auto;
+  color: #a8b0bf;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.sk-muted,
+.sk-muted .symbol {
+  color: #a2aab8;
+}
+.sk-add {
+  margin: 6px 2px 3px;
+  padding: 10px;
+  font-size: 13px;
+  color: var(--blue);
+  background: #252a35;
+}
+#skillList {
+  background: #1c1e24;
+}
+.sk-subhead {
+  font-size: 12px;
+  color: #acb4c0;
+  justify-content: space-between;
+  padding: 9px 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.sk-subhead b {
+  font-weight: 600;
+}
+.sk-results {
+  padding: 2px;
+}
+.sk-result {
+  width: 100%;
+  padding: 11px;
+  min-height: 39px;
+  font-size: 13px;
+  color: #d4d9e1;
+  margin-bottom: 2px;
+  line-height: 1.35;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.sk-result > span {
+  flex: 1;
+}
+.sk-result small {
+  font-size: 11.5px;
+  display: block;
+  margin-top: 3px;
+  color: #a8b2c2;
+  line-height: 1.4;
+}
+.sk-result[aria-pressed='true'] {
+  background: #2c364a;
+  color: #e6edff;
+}
+.sk-state {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  border: 1.4px solid #969da8;
+}
+.sk-state.on {
+  background: #69cda1;
+  border-color: transparent;
+}
+.sk-none {
+  padding: 12px;
+  color: var(--weak);
+  font-size: 13px;
+}
+.catalog .teamInfo {
+  background: #21242a;
+  padding: 22px 24px;
+  overflow-wrap: anywhere;
+  color: #e5e9ef;
+}
+.sk-team-title {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sk-team-title h2 {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  max-width: 85%;
+}
+.catalog .teamInfo p {
+  font-size: 13.5px;
+  margin: 6px 0 0;
+  font-weight: 440;
+  line-height: 1.66;
+  color: #c5cbd5;
+  white-space: pre-wrap;
+}
+.catalog .teamInfo .sk-role,
+.catalog .sk-editor > p {
+  font-size: 13px;
+  color: #aeb6c3;
+}
+.sk-info {
+  margin-top: 17px;
+  padding-top: 17px;
+  border-top: var(--border);
+}
+.sk-line {
+  flex-wrap: wrap;
+}
+.catalog .sk-line h3,
+.catalog .sk-line h4 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 680;
+}
+.catalog .sk-line h4 {
+  font-size: 14px;
+}
+.sk-line small {
+  font-weight: 580;
+  color: #8cd9ba;
+  font-size: 11px;
+}
+.sk-line .sk-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 29px;
+  min-width: 61px;
+  gap: 7px;
+  color: #bec5d1;
+  font-size: 12px;
+  padding: 3px;
+}
+.sk-toggle span {
+  width: 30px;
+  height: 17px;
+  padding: 3px;
+  border-radius: 12px;
+  background: #535c6d;
+}
+.sk-toggle span:before {
+  content: '';
+  display: block;
+  width: 11px;
+  height: 11px;
+  background: #e4e9f2;
+  border-radius: 50%;
+}
+.sk-toggle[aria-checked='true'] {
+  color: #b3cbff;
+}
+.sk-toggle[aria-checked='true'] span {
+  background: #83aaff;
+}
+.sk-toggle[aria-checked='true'] span:before {
+  background: #141f37;
+  transform: translateX(13px);
+}
+.sk-toggle:disabled {
+  opacity: 0.57;
+}
+.catalog .sk-info h5 {
+  font-size: 13px;
+  color: #bac1cb;
+  justify-content: space-between;
+  margin: 22px 0 9px;
+  line-height: 1.35;
+  flex-wrap: wrap;
+}
+.sk-info h5 span {
+  font-weight: 420;
+  font-size: 12px;
+  color: #a8b1be;
+}
+.sk-addon {
+  background: #191c22;
+  padding: 13px 15px;
+  border: var(--border);
+  border-radius: 10px;
+  margin: 6px 0;
+}
+.sk-meta {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.sk-meta code {
+  font:
+    11.5px ui-monospace,
+    'Cascadia Mono',
+    monospace;
+  color: #a4adbf;
+}
+.sk-link {
+  padding: 5px 6px;
+  font-size: 12px;
+  color: var(--blue);
+  white-space: normal;
+  gap: 5px;
+}
+.sk-info .sk-link {
+  margin-right: -5px;
+}
+.catalog .teamInfo .sk-pause {
+  font-size: 12px;
+  color: #edbf81;
+}
+.sk-effective {
+  border-top: var(--border);
+  margin-top: 15px;
+  padding: 12px 0 4px;
+}
+.sk-effective summary {
+  color: #b2caff;
+  font-size: 12.5px;
+  cursor: pointer;
+  width: fit-content;
+}
+.sk-editor label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin-top: 18px;
+}
+.sk-editor label small {
+  float: right;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.sk-editor label input,
+.sk-editor label textarea {
+  margin-top: 6px;
+}
+.catalog .sk-editor textarea {
+  height: 144px;
+  min-height: 84px;
+  font-size: 13.5px;
+  padding: 10px 12px;
+}
+.sk-controls {
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 9px;
+  border-top: var(--border);
+}
+.sk-edit [inert] {
+  opacity: 0.53;
+}
+.sk-repair {
+  margin-top: 8px;
+}
+@media (max-width: 850px) {
+  .catalog .modalBody {
+    grid-template-columns: 166px minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .sk-teams {
+    grid-column: 1/-1;
+    flex-direction: row;
+    border-bottom: var(--border);
+    border-right: none;
+    padding: 5px 9px;
+    align-items: center;
+  }
+  .sk-teams nav {
+    display: flex;
+    gap: 3px;
+    overflow-x: auto;
+  }
+  .sk-teams .teamrow {
+    width: auto;
+    max-width: 205px;
+  }
+  .sk-teams .sk-subhead,
+  .sk-teams .teamrow small,
+  .sk-teams .sk-add small {
+    display: none;
+  }
+  .sk-teams .sk-add {
+    margin: 0 0 0 4px;
+    padding: 9px;
+  }
+  .catalog .teamInfo {
+    padding: 16px;
+  }
+  .sk-bar {
+    padding: 9px;
+    gap: 6px;
+  }
+  .sk-tag {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 640px) {
+  dialog.catalog {
+    max-width: 100vw;
+    max-height: 100dvh;
+    width: 100vw;
+    height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+  .catalog .modalHead,
+  .catalog .modalFoot {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .catalog .modalHead h2 {
+    font-size: 16px;
+  }
+  .catalog .modalBody {
+    display: flex;
+    flex-direction: column;
+  }
+  .sk-bar {
+    flex-wrap: wrap;
+    padding: 6px 9px;
+  }
+  .sk-bar label {
+    flex: auto;
+    width: 100%;
+  }
+  .plum-ui #skillFilter {
+    max-width: none;
+    flex: 1;
+    min-width: 81px;
+  }
+  .sk-bar > .sk-tag {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .sk-teams,
+  #skillList,
+  .sk-bar {
+    flex: none;
+  }
+  .sk-teams .teamrow {
+    height: 32px;
+  }
+  #skillList {
+    padding: 4px 7px;
+    border-right: none;
+    border-bottom: var(--border);
+  }
+  #skillList .sk-subhead {
+    display: none;
+  }
+  .sk-results {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .sk-result {
+    margin: 0;
+    padding: 7px 9px;
+    width: auto;
+    max-width: 190px;
+    min-height: 32px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .sk-result small {
+    font-size: 11px;
+    max-width: 150px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .sk-none {
+    padding: 7px;
+  }
+  .catalog .teamInfo {
+    flex: 1;
+    padding: 14px;
+  }
+  .catalog .teamInfo h2 {
+    font-size: 17px;
+  }
+  .catalog .modalFoot .pl-btn {
+    font-size: 12px;
+    line-height: 1.3;
+    padding: 8px 10px;
+    white-space: normal;
+    flex-shrink: 1;
+  }
+  .catalog .modalFoot #skillStatus {
+    font-size: 11.5px;
+  }
+  .sk-edit .modalBody [inert],
+  .sk-edit #skillList[inert] {
+    display: none;
+  }
+  .sk-addon {
+    padding: 11px;
+  }
+  .sk-editor label {
+    margin-top: 12px;
+  }
+}
+@media (max-height: 475px) {
+  .catalog .modalBody {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .catalog .modalBody > * {
+    min-height: auto;
+    flex-shrink: 0;
+  }
+  .sk-teams,
+  .sk-results {
+    display: flex;
+    flex-direction: row;
+  }
+  .sk-teams nav {
+    display: flex;
+    overflow: auto;
+  }
+  .sk-results .sk-result,
+  .sk-teams .teamrow {
+    width: auto;
+  }
+  .catalog .teamInfo {
+    flex: none;
+    overflow: visible;
+  }
+  .sk-edit .modalBody [inert],
+  .sk-edit #skillList[inert] {
+    display: none;
+  }
+}
+
+.sk-bar .sk-library {
+  background: #86adff;
+  color: #102039;
+  font-weight: 690;
+}
+.sk-bar .sk-library strong {
+  background: #192b4e22;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.sk-team-power {
+  font-size: 12px;
+  color: #c2c9d6;
+  border-radius: 8px;
+  padding: 0 4px 0 8px;
+  background: #191c22;
+}
+.sk-bound {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border: var(--border);
+  color: var(--blue);
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+}
+.sk-bound b {
+  min-width: 0;
+  color: #e2e8f4;
+}
+.sk-removed {
+  color: #b8bfcb;
+}
+.sk-controls {
+  flex-wrap: wrap;
+}
+.sk-controls .danger {
+  margin-left: auto;
+}
+@media (max-width: 760px) {
+  .sk-bar .sk-tag:not(.sk-library) {
+    display: none;
+  }
+  .sk-tags {
+    min-width: 0;
+  }
+  .sk-bar .sk-library {
+    gap: 3px;
+    padding: 0 6px;
+  }
+  .sk-team-title h2 {
+    max-width: 77%;
+  }
+}
+@media (max-width: 380px) {
+  .sk-bar .sk-library svg {
+    display: none;
+  }
+  .sk-bar .sk-library strong {
+    display: none;
+  }
+}
+
+.sk-indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #abc6ff;
+  margin: 8px 0;
+  line-height: 1.5;
+  flex-wrap: wrap;
+}
+.sk-indicator span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.sk-indicator small {
+  font-size: 11.5px;
+  color: #bac4d4;
+  white-space: nowrap;
+}

@@ -1,0 +1,312 @@
+.deskHome #panels {
+  grid-template-columns: minmax(0, 1fr);
+}
+.deskHome #right,
+.deskHome #context,
+.deskHome #tool:empty {
+  display: none;
+}
+.deskHome #feed {
+  scrollbar-gutter: auto;
+}
+.graph.join {
+  display: grid;
+  grid-template-columns: 17% 8% 32% 8% 32%;
+  justify-content: center;
+  gap: 0;
+  padding: 15px clamp(9px, 1.2vw, 22px);
+}
+.join .ceoNode {
+  width: 100%;
+}
+.join .node {
+  width: 100%;
+  max-width: 190px;
+  margin: auto;
+  min-height: 98px;
+}
+.join .branch {
+  color: #809ee5;
+  width: 100%;
+  height: 105px;
+}
+.join .branch:nth-of-type(2) {
+  transform: rotate(180deg);
+}
+.join .duo {
+  display: grid;
+  gap: 12px;
+}
+.join .duo .node {
+  grid-template-columns: 29px 1fr;
+  justify-items: start;
+  min-height: 64px;
+  gap: 3px 7px;
+  padding: 9px 10px;
+}
+.duo .sign {
+  grid-row: span 2;
+}
+.duo b {
+  font-size: 13px;
+  padding-right: 7px;
+}
+.join .node .sign > svg {
+  right: 5px;
+  top: 5px;
+  width: 13px;
+}
+.join:has(.running) .branch {
+  stroke-dasharray: 6 5;
+  animation: handover 1s linear infinite;
+}
+@keyframes handover {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+.graph.join .node.running {
+  border-color: #74d9a8;
+}
+.planning .graph.join {
+  padding-block: 19px;
+}
+.webpane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: #fff;
+  margin: 12px 17px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--pl-shadow);
+}
+.webpane iframe {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: white;
+  color-scheme: light;
+}
+.comparing .webpane {
+  height: clamp(220px, 52dvh, 680px);
+  margin: 0;
+}
+.comparing .row {
+  flex-wrap: wrap;
+}
+.comparing + .rfoot small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.rfoot:has(.resultLimit) {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.plum-ui small.resultLimit {
+  display: block;
+  color: var(--pl-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.plum-ui small.resultLimit.overLimit {
+  color: var(--pl-red);
+  font-weight: 650;
+}
+.comparing .resultLimit {
+  margin-top: 10px;
+}
+@container result (max-width: 600px) {
+  .rfoot .resultLimit {
+    flex: 1 1 100%;
+  }
+}
+.compare-source {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.compare-source summary {
+  color: var(--pl-blue);
+  cursor: pointer;
+}
+.compare-source pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.codeEdit {
+  flex: 1;
+  border-radius: 12px;
+  background: #11131a;
+  padding: 17px;
+  line-height: 1.65;
+  font: 14px/1.6 var(--pl-code);
+  margin: 0 16px;
+}
+.fastplan {
+  background: #20252d;
+  padding: 18px;
+  border-radius: 13px;
+}
+.fastplan p,
+.planning > p {
+  font-size: 14px;
+  color: #bac2d0;
+  line-height: 1.62;
+}
+.fastplan .by {
+  margin-bottom: 10px;
+}
+.lightIcon {
+  display: grid;
+  place-items: center;
+  color: #93b2ff;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--pl-focus);
+}
+.quickbox .fine {
+  margin: 13px 0;
+}
+.quickbox > .quiet {
+  margin-top: 13px;
+}
+.plum-ui .compactMode #right {
+  display: none;
+}
+body.compactMode #panels {
+  grid-template-columns: 1fr;
+}
+body.compactMode #right {
+  display: none;
+}
+.compactThread {
+  width: min(100%, 820px);
+  gap: 16px;
+  padding-block: 27px;
+}
+.compactThread .reading {
+  padding-left: 2px;
+  line-height: 1.75;
+  font-size: 16px;
+}
+.compactThread .reading + .bubble {
+  margin-top: 15px;
+}
+.plum-ui #status .liveLabel {
+  color: var(--pl-green);
+}
+.plum-ui .teamrow {
+  height: clamp(32px, 4.05vh, 41px);
+}
+#bottom {
+  position: relative;
+}
+#feed {
+  scrollbar-gutter: stable;
+}
+.plum-ui #controls .mode:has(option[value='lite']:checked) {
+  background: #263552;
+}
+@media (max-width: 1280px) {
+  .join .duo .node {
+    gap: 3px;
+    padding: 9px 6px;
+  }
+  .duo .node .symbol {
+    width: 24px;
+    height: 24px;
+  }
+  .webpane {
+    margin: 10px 13px 0;
+  }
+  .rfoot .desktop {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .join .duo .node {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 5px;
+  }
+  .join .duo .sign {
+    display: none;
+  }
+  .duo b {
+    padding: 0;
+  }
+  .graph.join {
+    padding: 13px 7px;
+  }
+  #controls .pl-action {
+    padding: 0 11px;
+  }
+}
+@media (max-width: 820px) {
+  .join .duo .node {
+    grid-template-columns: 26px 1fr;
+    justify-items: start;
+  }
+  .join .duo .sign {
+    display: flex;
+  }
+  .join .duo b {
+    font-size: 12px;
+  }
+  .join .node {
+    font-size: 13px;
+  }
+  .webpane {
+    margin: 10px 10px 0;
+  }
+  .rhead .tag {
+    font-size: 11px;
+  }
+}
+@media (max-width: 470px) {
+  .join .duo .node {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .join .duo .sign {
+    display: none;
+  }
+  .join .ceoNode small {
+    font-size: 11px;
+  }
+  .join .node .model {
+    font-size: 12px;
+  }
+  .quickbox .tag {
+    font-size: 10px;
+  }
+  .docbar .pl-btn {
+    padding: 0 10px;
+  }
+  .rhead .tag {
+    font-size: 10px;
+  }
+}
+@media (max-height: 770px) {
+  .join .duo .node {
+    min-height: 53px;
+    padding-block: 6px;
+  }
+  .join .branch {
+    height: 86px;
+  }
+  .plum-ui .teamrow {
+    height: 31px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .join .branch {
+    animation: none !important;
+  }
+}

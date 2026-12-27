@@ -12,6 +12,8 @@ jobs:
   windows:
     runs-on: windows-2025
     timeout-minutes: 25
+    env:
+      PLUM_TEST_CHANNEL: chromium
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -24,11 +26,10 @@ jobs:
         run: npm install --global pnpm@11.25.0 --ignore-scripts
       - name: Restore locked test tools
         run: pnpm install --frozen-lockfile --ignore-scripts
-      - name: Prepare a browser when Edge is missing
-        shell: pwsh
-        run: |
-          $edge = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft/Edge/Application/msedge.exe'
-          if (!(Test-Path -LiteralPath $edge)) { pnpm exec playwright install chromium }
+      # Keep the renderer fixed for offline UI checks. The extracted Windows
+      # application is also tested against the actual WebView2 runtime below.
+      - name: Install the headless browser pinned by Playwright
+        run: pnpm exec playwright install chromium --only-shell
       - name: Check public files in the checkout
         run: node --test release-files.test.cjs
       - name: Prepare WebView2 on the disposable GitHub-hosted runner

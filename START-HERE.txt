@@ -1,4 +1,10 @@
-Plum Office for Windows x64 • Release candidate
+Plum Office • Source preview
+
+Using the source ZIP on a Mac or Windows PC? Extract all files and open
+index.html in desktop Chrome or Edge. Choose Manual and paste replies from
+your assistant. See README.md for automatic routing and build instructions.
+
+Plum Office for Windows x64 • After building the desktop package
 
 1. Extract the complete ZIP into a new folder. Keep runtime, fonts and all
    interface files beside Plum Office.exe. The executable is unsigned.

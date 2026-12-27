@@ -7,7 +7,7 @@ Issues and pull requests are welcome in English or Korean. For bugs, describe th
 ## Local development
 
 1. Use Node.js 24, pnpm 11.25.0 and a recent desktop Chromium browser. To test Windows features, use x64 Windows 10/11, PowerShell 7.2+, .NET Framework 4.8 and Evergreen WebView2.
-2. Run `pnpm install --frozen-lockfile --ignore-scripts`. On Windows the tests can use Edge in its standard location. Otherwise run `pnpm exec playwright install chromium`. Set `PLUM_TEST_BROWSER` only to an absolute path to your own trusted Chromium executable.
+2. Run `pnpm install --frozen-lockfile --ignore-scripts`. On Windows the tests use Edge in its standard location by default. To match CI, run `pnpm exec playwright install chromium --only-shell` and set `$env:PLUM_TEST_CHANNEL = 'chromium'` in PowerShell for the test process. The packaged Windows app is checked separately with WebView2. Set `PLUM_TEST_BROWSER` only to an absolute path to your own trusted Chromium executable.
 3. Open `index.html` for the manual mode. The app needs no development server or real AI client. Use `node --test workflows.test.cjs` for a focused test or substitute another test filename.
 4. Run `pnpm format` for JS, CSS, HTML and package metadata. Run `pnpm check` before submitting. Use `pnpm screenshots` to rebuild documentation images from synthetic test data when needed. Review both languages.
 

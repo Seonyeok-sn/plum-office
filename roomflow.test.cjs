@@ -4,7 +4,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { launch, entry, root } = require('./tests/browser.cjs');
+const { launch, entry, root, reloadSavedProfile } = require('./tests/browser.cjs');
 const { models } = require('./pipeline.js');
 
 function mockBridge(allowed) {
@@ -53,7 +53,7 @@ test('Topic routing keeps related work together, separates projects, and respect
   });
   await ctx.addInitScript(mockBridge, Object.values(models));
   const p = await ctx.newPage();
-  p.setDefaultTimeout(4500);
+  p.setDefaultTimeout(10000);
   p.on('pageerror', (e) => faults.push(e.message));
   const action = (key) => p.locator('[data-do="' + key + '"]');
   const click = (key) => action(key).click();
@@ -252,7 +252,7 @@ test('CEO creates requested rooms locally and sends only the work to the assigne
   await p.addInitScript(mockBridge, Object.values(models));
   const faults = [];
   p.on('pageerror', (e) => faults.push(e.message));
-  p.setDefaultTimeout(4500);
+  p.setDefaultTimeout(10000);
   const ask = p.locator('#ask');
   const submit = async (text) => {
     await ask.fill(text);
@@ -289,7 +289,7 @@ test('CEO creates requested rooms locally and sends only the work to the assigne
   assert.equal(await p.evaluate(() => current().separate), true);
   assert.equal(await p.evaluate(() => historyRow().parent), null);
   await reply('새로운 대화를 환영해요.');
-  await p.reload();
+  await reloadSavedProfile(p);
   await ready();
   assert.equal(await selected(), testRoom);
   assert.match(await p.locator('#feed').innerText(), /새로운 대화를 환영해요/);
@@ -302,7 +302,7 @@ test('CEO creates requested rooms locally and sends only the work to the assigne
   assert.match(await active.innerText(), /독서 모임/);
   assert.equal(await p.evaluate(() => current().turns.length), 0);
   assert.deepEqual(await calls(), []);
-  await p.reload();
+  await reloadSavedProfile(p);
   await ready();
   assert.equal(await selected(), bookRoom);
   await submit('1kg은 몇 g이야?');

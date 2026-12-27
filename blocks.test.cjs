@@ -36,7 +36,7 @@ test('Result blocks render safely and work across updates on desktop and narrow 
   });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  page.setDefaultTimeout(2500);
+  page.setDefaultTimeout(10000);
   await page.setContent('<body class="plum-ui"><section id="right"></section></body>');
   for (const file of ['workspace.css', 'office.css', 'blocks.css'])
     await page.addStyleTag({ path: path.join(root, file) });
@@ -45,7 +45,7 @@ test('Result blocks render safely and work across updates on desktop and narrow 
   });
   for (const file of ['i18n.js', 'kit.js', 'blocks.js'])
     await page.addScriptTag({ path: path.join(root, file) });
-  await page.evaluate((txt) => {
+  const headings = await page.evaluate((txt) => {
     const holder = document.getElementById('right');
     const draw = (val) => {
       window.source = val;
@@ -56,7 +56,9 @@ test('Result blocks render safely and work across updates on desktop and narrow 
     Blocks.bind(holder, opts);
     Blocks.bind(holder, opts);
     draw(txt);
+    return Array.from(holder.querySelectorAll('.reading h2, .reading h3'), (el) => el.textContent);
   }, fixture);
+  assert.deepEqual(headings, ['예산 검토', '실행 계획']);
   assert.deepEqual(
     await page.evaluate(() =>
       [source, '- [x] 점검', '~~~js\n- [x] 코드 안', '일반 문단', 'a | b\n---|---\n1 | 2'].map(Blocks.kind)

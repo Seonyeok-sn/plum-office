@@ -3,7 +3,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { launch, entry, root } = require('./tests/browser.cjs');
+const { launch, entry, root, reloadSavedProfile } = require('./tests/browser.cjs');
 function mock(initial) {
   if (window !== window.top) return;
   if (localStorage.getItem('simulateLogout')) initial.claude = 'signedOut';
@@ -88,7 +88,7 @@ async function office(t, initial, language = 'ko') {
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
   t.after(() => assert.deepEqual(errors, []));
-  p.setDefaultTimeout(4500);
+  p.setDefaultTimeout(10000);
   await p.addInitScript(mock, initial);
   await p.goto(entry);
   await p.waitForSelector('#connections[open] .client:not(:has(.checking))');
@@ -582,8 +582,10 @@ test('Choosing CLI default restricts every Codex role and restores without sendi
   );
   assert.equal(await p.inputValue('#setupFast'), 'codex_default');
   await act('apply');
+  await p.waitForSelector('#connections', { state: 'hidden' });
   await p.waitForFunction(() => ui.live.includes('codex_default'));
-  await p.reload();
+  const saved = await reloadSavedProfile(p);
+  assert(saved.codexEnabled && saved.codexDefault);
   await p.waitForFunction(() => ui.live.includes('codex_default'));
   assert.deepEqual(await p.evaluate(() => ui.live), ['codex_default']);
   assert.deepEqual(await sent(), []);

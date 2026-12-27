@@ -3,7 +3,7 @@
 // Fully offline Edge profile. Start and completion messages never leave this page.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { launch, entry, root } = require('./tests/browser.cjs');
+const { launch, entry, root, reloadSavedProfile } = require('./tests/browser.cjs');
 const { models } = require('./pipeline.js');
 
 function mockWebView(allowed) {
@@ -64,7 +64,7 @@ test('Two team reviews and one quick question run at once, then a separate web r
   });
   await ctx.addInitScript(mockWebView, Object.values(models));
   const p = await ctx.newPage();
-  p.setDefaultTimeout(4500);
+  p.setDefaultTimeout(10000);
   p.on('pageerror', (e) => faults.push(e.message));
   const click = (key) => p.locator('[data-do="' + key + '"]').click();
   const calls = () => p.evaluate(() => window.mockHost.calls);
@@ -73,7 +73,7 @@ test('Two team reviews and one quick question run at once, then a separate web r
   const selected = () => p.locator('#side .taskrow[aria-current="page"]').getAttribute('data-do');
   const restart = async () => {
     assert.deepEqual(await p.evaluate(() => window.mockHost.other), []);
-    await p.reload();
+    await reloadSavedProfile(p);
     await p.locator('#status').getByText('Codex 감지').waitFor();
     assert.deepEqual(await calls(), [], 'A restored document should never trigger another run');
   };

@@ -2,9 +2,10 @@
 
 ## 1.0.0-rc.4
 
-### First public source preview
+### Desktop previews and browser app
 
-- The source ZIP includes a browser app for manual handoff. Automatic execution requires a desktop build and a compatible client. This release does not distribute desktop binaries.
+- [Windows x64 and macOS 14+ ZIPs](https://plumspace.github.io/plum-office/en/#download) and their SHA-256 checksums are now available alongside the original source archive. The Windows build is unsigned. The universal Mac preview has only an ad hoc signature, has no Apple notarization and has not been tested on a physical Mac.
+- The original RC4 source ZIP and tag are unchanged. The browser app supports manual handoff. Automatic execution requires a desktop build and a compatible client.
 - The English and Korean guides link to [the website](https://plumspace.github.io/plum-office/en/) and [the 27-second tour](https://plumspace.github.io/plum-office/tour/en/), with selectable scenes and text descriptions.
 
 ### Website and office plan

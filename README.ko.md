@@ -10,14 +10,14 @@
 <p><strong>AI 팀에 일을 한 번 나눠 두면,</strong> 다음에는 자료만 바꿔 같은 팀과 다시 일할 수 있어요.</p>
 
 <p>
-  <a href="https://github.com/plumspace/plum-office/releases/tag/v1.0.0-rc.4"><img src="docs/brand/release.svg" alt="Source v1.0.0-rc.4"></a>
+  <a href="https://github.com/plumspace/plum-office/releases/tag/v1.0.0-rc.4"><img src="docs/brand/release.svg" alt="시험판 v1.0.0-rc.4"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" alt="MIT license"></a>
   <a href="https://plumspace.github.io/plum-office/"><img src="docs/brand/site.svg" alt="Plum Office website"></a>
   <a href="README.md"><img src="docs/brand/locales.svg" alt="English and Korean"></a>
 </p>
 
 <p>
-  <strong><a href="https://plumspace.github.io/plum-office/">공식 사이트</a> · <a href="https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-source.zip">소스 ZIP 받기</a> · <a href="https://plumspace.github.io/plum-office/tour/">27초 영상</a> · <a href="CHANGELOG.md">변경 기록</a> · <a href="https://github.com/plumspace/plum-office/releases">릴리스</a> · <a href="SECURITY.md">보안</a></strong>
+  <strong><a href="https://plumspace.github.io/plum-office/">공식 사이트</a> · <a href="https://plumspace.github.io/plum-office/#download">앱 다운로드</a> · <a href="https://plumspace.github.io/plum-office/tour/">27초 영상</a> · <a href="CHANGELOG.md">변경 기록</a> · <a href="https://github.com/plumspace/plum-office/releases">릴리스</a> · <a href="SECURITY.md">보안</a></strong>
 </p>
 
 <p><a href="README.md"><strong>English</strong></a> · <a href="docs/guide.ko.md">사용 가이드</a> · <a href="docs/measurements.ko.md">사용량 실측</a> · <a href="CONTRIBUTING.md">기여 방법</a></p>
@@ -35,7 +35,7 @@
 
 ---
 
-**Plum Office**는 여러 AI에 일을 나눠 맡기고, 결과를 비교하고, 잘 맞았던 배정을 다시 쓰는 작업 공간입니다. **브라우저에서는 직접 전달**하고, **데스크톱 앱을 빌드하면** 로그인한 Codex, Claude Code, Antigravity에 작업을 자동으로 보낼 수 있습니다.
+**Plum Office**는 여러 AI에 일을 나눠 맡기고, 결과를 비교하고, 잘 맞았던 배정을 다시 쓰는 작업 공간입니다. **브라우저에서는 직접 전달**하고, **데스크톱 앱에서는** 로그인한 Codex, Claude Code, Antigravity에 작업을 자동으로 보낼 수 있습니다.
 
 ## 어떤 일에 쓰나요?
 
@@ -43,13 +43,22 @@
 - **여러 팀이 필요할 때** 총괄 역할인 CEO가 업무를 나눕니다. 전송 전 팀별 지시문과 모델, 추론량을 확인하고 바꿀 수 있습니다. 사무실 도면에서 지금 누구에게 일이 넘어갔는지 보세요.
 - **같은 일을 반복할 때** 팀 구성과 순서를 저장합니다. 지난 대화나 파일을 넘기지 않고 이번 자료로 시작합니다. 실행별 호출 수와 토큰도 비교할 수 있습니다.
 
+## 데스크톱 시험판 받기
+
+| 다운로드 | 실행 전 확인 |
+| --- | --- |
+| [Windows 10/11 x64 · ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-win-x64.zip) | **발행자 서명이 없습니다.** .NET Framework 4.8과 WebView2가 필요합니다. 압축을 모두 풀고 `Plum Office.exe`를 여세요. |
+| [macOS 14+ · Apple Silicon 및 Intel · ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-mac-universal.zip) | **실제 Mac에서 실행을 확인하지 않았습니다.** 임시 서명만 있고 Apple 개발자 ID 서명과 공증은 없습니다. [Mac 사용 안내](docs/macos.md)를 확인하세요. |
+
+[다운로드 페이지](https://plumspace.github.io/plum-office/#download)에서 ZIP의 SHA-256을 확인할 수 있습니다. 운영체제의 보안 설정을 유지하세요. Mac에서 개발자를 확인할 수 없다는 안내가 뜨면 동봉된 `Plum Office Web.html`로 직접 전달을 사용할 수 있습니다.
+
 ## 처음 써 보기
 
 1. [소스 ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-source.zip)을 전부 풀고 최신 데스크톱 Chrome 또는 Edge에서 `Plum-Office/index.html`을 엽니다. 앱 설치나 API 키는 필요 없습니다.
 2. 요청을 적고 **배정 확인 → 직접 전달**을 고릅니다. 팀별 지시문을 원하는 AI에 복사하고 답을 붙여 넣으세요.
 3. 같은 종류의 일을 또 할 계획이라면 배정을 저장하세요. 대화방 메뉴에서 다시 쓸 수 있습니다.
 
-이번 공개판에는 [데스크톱 빌드용 소스](#빌드와-검증)가 들어 있습니다. Windows·Mac 실행 파일은 배포하지 않습니다. 브라우저와 데스크톱의 데이터는 따로 저장됩니다.
+브라우저와 데스크톱의 데이터는 따로 저장됩니다. 직접 빌드하려면 [빌드와 검증](#빌드와-검증)을 참고하세요.
 
 | 선택 | 어울리는 일 | 호출 방식 |
 | --- | --- | --- |

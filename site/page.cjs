@@ -132,7 +132,7 @@ function downloads({ t, version, rel, win, mac, source, lang, attachment }) {
       'windows',
       'win',
       'Windows x64',
-      t('서명 없음', 'Unsigned'),
+      t('발행자 서명 없음', 'Unsigned'),
       t(
         'Windows 10/11, .NET Framework 4.8, WebView2가 필요합니다. 한 폴더에 모두 풀고 Plum Office.exe를 여세요.',
         'Windows 10/11 x64, .NET Framework 4.8 and WebView2 Runtime. Extract all files into one folder and open Plum Office.exe.'
@@ -143,10 +143,10 @@ function downloads({ t, version, rel, win, mac, source, lang, attachment }) {
       'mac',
       'mac',
       'macOS 14+',
-      t('미리보기 · 미공증', 'Preview · Not notarized'),
+      t('실기 미검증', 'Untested'),
       t(
-        'Apple Silicon과 Intel용입니다. 실제 Mac 실행은 미검증 상태이며 개발자 ID 서명과 Apple 공증이 없습니다.',
-        'For Apple Silicon and Intel. Native launch is untested. This preview lacks Developer ID signing and Apple notarization.'
+        'Apple Silicon과 Intel용입니다. 임시 서명만 있으며 Apple 개발자 ID 서명과 공증은 없습니다. 실제 Mac에서는 아직 테스트하지 않았습니다.',
+        'For Apple Silicon and Intel. Ad hoc signature only, without Developer ID signing or Apple notarization. Not tested on a physical Mac.'
       ),
     ],
     [
@@ -166,10 +166,10 @@ function downloads({ t, version, rel, win, mac, source, lang, attachment }) {
       ([f, id, symbol, title, info, description]) => `<article class="asset" data-bytes="${f.bytes}">
    <div class="asset-main">
      <span class="asset-icon">${icon(symbol, 24)}</span>
-     <div><h3>${title}</h3><div class="meta">ZIP &nbsp;·&nbsp; ${size(f)} &nbsp;·&nbsp; ${info}</div></div>
-     <a class="button ${id === 'windows' || !win ? 'primary' : 'secondary'}" href="${rel}downloads/${filename(f)}" download data-download="${id}" aria-label="${t(title + ' 받기', 'Get ZIP for ' + title)}">${icon('download', 17)} ${t('받기', 'Get ZIP')}</a>
+     <div><h3>${title}</h3><div class="meta" id="download-status-${id}">ZIP&nbsp;·&nbsp;${size(f)} · ${info}</div></div>
+     <a class="button ${id === 'windows' || !win ? 'primary' : 'secondary'}" href="${rel}downloads/${filename(f)}" download data-download="${id}" aria-describedby="download-status-${id} download-info-${id}" aria-label="${t(title + ' 받기', 'Get ZIP for ' + title)}">${icon('download', 17)} ${t('받기', 'Get ZIP')}</a>
    </div>
-   <p>${description}</p>
+   <p id="download-info-${id}">${description}</p>
   <details class="hash"><summary>SHA-256 <span>${f.digest.slice(0, 7)}…${f.digest.slice(-6)}</span></summary>
    <div><code data-digest>${f.digest}</code>
    <div class="digest-actions"><a href="${rel}downloads/${filename(f)}.sha256" ${attachment('downloads/' + filename(f) + '.sha256')}>${icon('download', 14)} .sha256</a>

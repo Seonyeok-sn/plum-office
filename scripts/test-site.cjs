@@ -198,6 +198,30 @@ async function receive(p, link, expected, name) {
   assert.equal(p.url(), original, 'A file must not replace the current page');
 }
 async function downloads(p) {
+  const ko = (await p.locator('html').getAttribute('lang')) === 'ko';
+  for (const [kind, suffix] of packages) {
+    const link = p.locator('[data-download=' + kind + ']');
+    assert(await link.isVisible());
+    assert.equal(path.posix.basename(await link.getAttribute('href')), 'Plum-Office-' + suffix + '.zip');
+    if (kind === 'source') continue;
+    const status = 'download-status-' + kind;
+    const info = 'download-info-' + kind;
+    assert.equal(await link.getAttribute('aria-describedby'), status + ' ' + info);
+    const badge = p.locator('#' + status);
+    const notice = p.locator('#' + info);
+    assert((await badge.isVisible()) && (await notice.isVisible()));
+    if (kind === 'windows') assert.match(await badge.innerText(), ko ? /발행자 서명 없음/ : /Unsigned/);
+    if (kind === 'mac') {
+      assert.match(await badge.innerText(), ko ? /실기 미검증/ : /Untested/);
+      const text = await notice.innerText();
+      assert.match(text, ko ? /임시 서명만/ : /Ad hoc signature only/);
+      assert.match(
+        text,
+        ko ? /개발자 ID 서명과 공증은 없/ : /without Developer ID signing or Apple notarization/
+      );
+      assert.match(text, ko ? /실제 Mac에서는 아직 테스트하지 않/ : /Not tested on a physical Mac/);
+    }
+  }
   // A local JSON link can navigate to the raw file instead of saving it in Edge.
   // Exercise the visible controls with the same bytes served by a static host.
   for (const heading of await p.locator('details.hash > summary').all()) await heading.click();
@@ -720,7 +744,8 @@ async function subpath(b) {
   await p.close();
   const simple = await b.newPage({ javaScriptEnabled: false, viewport: { width: 375, height: 810 } });
   await simple.goto(pathToFileURL(path.join(dir, 'index.html')).href);
-  assert(await simple.locator('[data-download=source]').isVisible());
+  for (const kind of packages.keys())
+    assert(await simple.locator('[data-download=' + kind + ']').isVisible());
   assert(await simple.locator('[data-results=all]').isVisible());
   assert(await simple.locator('.cta .primary').isVisible());
   assert.equal(await simple.locator('.tour-static a:visible').count(), 5);

@@ -205,7 +205,10 @@ test('both repository homepages resolve their artwork, source, tour and current 
     }
     assert(assets.has('docs/images/handoff-detail-' + lang + '.png'));
     assert(assets.has('docs/images/handoff-' + lang + '.png'));
-    assert(doc.includes(release + 'download/v' + version + '/Plum-Office-source.zip'));
+    for (const target of ['source', 'win-x64', 'mac-universal']) {
+      assert(doc.includes(release + 'download/v' + version + '/Plum-Office-' + target + '.zip'));
+    }
+    assert(doc.includes(web + (lang === 'ko' ? '' : 'en/') + '#download'));
     assert(doc.includes(web + 'tour/' + (lang === 'ko' ? '' : 'en/') + '"'));
     const film = page(lang);
     assert(film.includes('lang="' + lang + '"'));

@@ -10,14 +10,14 @@
 <p><strong>Plan the work once.</strong> Give the same AI team a new brief next time.</p>
 
 <p>
-  <a href="https://github.com/plumspace/plum-office/releases/tag/v1.0.0-rc.4"><img src="docs/brand/release.svg" alt="Source v1.0.0-rc.4"></a>
+  <a href="https://github.com/plumspace/plum-office/releases/tag/v1.0.0-rc.4"><img src="docs/brand/release.svg" alt="Preview v1.0.0-rc.4"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" alt="MIT license"></a>
   <a href="https://plumspace.github.io/plum-office/en/"><img src="docs/brand/site.svg" alt="Plum Office website"></a>
   <a href="README.ko.md"><img src="docs/brand/locales.svg" alt="English and Korean"></a>
 </p>
 
 <p>
-  <strong><a href="https://plumspace.github.io/plum-office/en/">Website</a> · <a href="https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-source.zip">Download source</a> · <a href="https://plumspace.github.io/plum-office/tour/en/">Video tour · 27s</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/plumspace/plum-office/releases">Releases</a> · <a href="SECURITY.md">Security</a></strong>
+  <strong><a href="https://plumspace.github.io/plum-office/en/">Website</a> · <a href="https://plumspace.github.io/plum-office/en/#download">Download the app</a> · <a href="https://plumspace.github.io/plum-office/tour/en/">Video tour · 27s</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/plumspace/plum-office/releases">Releases</a> · <a href="SECURITY.md">Security</a></strong>
 </p>
 
 <p><a href="README.ko.md"><strong>한국어</strong></a> · <a href="docs/guide.md">User guide</a> · <a href="docs/measurements.md">Usage study</a> · <a href="CONTRIBUTING.md">Contributing</a></p>
@@ -35,7 +35,7 @@
 
 ---
 
-**Plum Office** is a workspace for splitting a request between AI assistants, comparing drafts and reusing the plan. **The browser app uses copy and paste.** Build the desktop app to run assignments through your own signed-in Codex, Claude Code or Antigravity clients.
+**Plum Office** is a workspace for splitting a request between AI assistants, comparing drafts and reusing the plan. **The browser app uses copy and paste.** Use the desktop app to run assignments through your own signed-in Codex, Claude Code or Antigravity clients.
 
 ## Why Plum Office?
 
@@ -43,13 +43,22 @@
 - **Coordinate a team.** The CEO planner assigns the parts. Review each prompt, model and reasoning level before the teams start. Follow the draft across the office floor.
 - **Repeat the work.** Save the assignments and order. Start with fresh material and leave old conversations and files behind. Compare calls and tokens between runs.
 
+## Download the desktop preview
+
+| Download | Before opening |
+| --- | --- |
+| [Windows 10/11 x64 · ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-win-x64.zip) | **Unsigned.** Requires .NET Framework 4.8 and WebView2. Extract the entire ZIP and open `Plum Office.exe`. |
+| [macOS 14+ · Apple Silicon and Intel · ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-mac-universal.zip) | **Not tested on a physical Mac.** Ad hoc signature only. No Developer ID signature or Apple notarization. See the [Mac guide](docs/macos.md). |
+
+Check the SHA-256 on the [download page](https://plumspace.github.io/plum-office/en/#download). Keep operating system protections enabled. If macOS cannot verify the developer, use the included `Plum Office Web.html` for manual handoff.
+
 ## Try one request
 
 1. Extract the [source ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-source.zip) and open `Plum-Office/index.html` in desktop Chrome or Edge. No installation or API key is needed for the browser app.
 2. Enter your request, review the plan and choose **Manual**. Copy a team prompt to your preferred assistant and paste the reply back.
 3. Save the workflow from the room menu to reuse these assignments on a new brief.
 
-This release includes [desktop build instructions](#build-and-test). Windows and Mac binaries are not distributed. Browser and desktop profiles store data separately.
+Browser and desktop profiles store data separately. To build locally, see [Build and test](#build-and-test).
 
 | Choose | Best for | Calls |
 | --- | --- | --- |

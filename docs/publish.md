@@ -26,7 +26,7 @@ The process uses temporary folders, simulated clients and hidden browser profile
 
 `pnpm test:site` rechecks the extracted site. `pnpm package:site` rebuilds the site only when the matching source, Windows ZIP and hash files are present. A changed source, mixed Windows assets or an edited output can stop this step. Keep hand edits in [site/](../site/page.cjs) and rerun the full release check after a change. The build checks a second source ZIP for byte equality on the same host. It does not promise an identical Windows executable on a different computer.
 
-### Share the source and browser app first
+### Optional source-only site
 
 With the current source ZIP and its digest in `dist/`, run `pwsh -NoProfile -File scripts/package-site.ps1 -SourceOnly`. This builds and verifies `dist/site-source/` and `dist/Plum-Office-site-source.zip` separately from the desktop site. It includes one download, the source ZIP with the manual browser app. There are no Windows or Mac application packages. Run `node scripts/test-site.cjs dist/site-source --source-only` to recheck it. Deploy only the contents of this directory to a clean destination. Files left over from a previous deployment could remain accessible.
 
@@ -55,7 +55,7 @@ This includes the preview ZIP and its checksum in the site. To rebuild only the 
 
 1. Review the [public file list](../scripts/source-files.txt), [third-party notices](../THIRD_PARTY_NOTICES.md), [release notes](../CHANGELOG.md) and all six fictional [outputs](outputs.json). The site makes these public inside the downloads. Keep real account, project and diagnostic data outside the published tree.
 2. Review the provider terms for the planned distribution. In particular, [Anthropic's conditions for offering Claude Code](https://code.claude.com/docs/en/legal-and-compliance#can-customers-offer-claude-code-in-their-products) address commercial terms, the unchanged official client, sign-in methods and direct end-user billing. Confirm applicable agreement and distribution rights with the project owner. The MIT license covers the project code only.
-3. The public source preview uses `dist/site-source/`. The separate `dist/site/` bundle includes the unsigned Windows application and may include the Mac preview. Keep it private. If a later release includes signed builds, regenerate the hashes and verify the new downloads.
+3. For the RC4 desktop preview, use `dist/site/` from the build with `-WithMac`. Verify the Windows, Mac and source ZIPs against the corresponding GitHub release assets. Keep the unsigned Windows warning and the Mac preview limits next to the buttons in both languages. The Mac has an ad hoc signature only, lacks notarization and has not been tested on a physical Mac.
 4. Inspect both languages and the downloads. Keep a trusted copy of all release digests separately. A matching checksum alone cannot identify the publisher. Keep the previous verified site as a rollback target.
 5. Confirm repository owner, visibility, license and approval for both the source and website. No upload or deployment step runs in the included [checks workflow](../.github/workflows/check.yml).
 
@@ -65,7 +65,7 @@ The hosted site adds a `tour/` directory for two silent recordings of the verifi
 
 ## Optional GitHub Pages release
 
-After approval, use the contents of the clean source ZIP's `Plum-Office/` folder as the source repository root. For this source release, put **only the contents of `dist/site-source/`** on a dedicated publishing branch such as `gh-pages`. Preserve `.nojekyll`, both index files, `404.html`, `assets/` and `downloads/`. The site needs only a static file host. The optional [video tour](#video-tour) lives next to the packaged pages. Never publish the parent checkout or the entire `dist/` directory.
+After approval, use the contents of the clean source ZIP's `Plum-Office/` folder as the source repository root. For desktop downloads, put **only the contents of `dist/site/`** on a dedicated publishing branch such as `gh-pages`. Choose `dist/site-source/` only when intentionally publishing the browser app and source alone. Preserve `.nojekyll`, both index files, `404.html`, `assets/` and `downloads/`. The site needs only a static file host. The optional [video tour](#video-tour) lives next to the packaged pages. Never publish the parent checkout or the entire `dist/` directory.
 
 In repository **Settings → Pages**, choose **Deploy from a branch**, the publishing branch, and **/(root)**. Follow [GitHub's publishing source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [entry file and .nojekyll instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site). The published site may be accessible to anyone.
 

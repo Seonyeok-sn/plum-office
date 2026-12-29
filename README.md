@@ -43,14 +43,16 @@
 - **Coordinate a team.** The CEO planner assigns the parts. Review each prompt, model and reasoning level before the teams start. Follow the draft across the office floor.
 - **Repeat the work.** Save the assignments and order. Start with fresh material and leave old conversations and files behind. Compare calls and tokens between runs.
 
-## Download the desktop preview
+## Download Plum Office
 
 | Download | Before opening |
 | --- | --- |
 | [Windows 10/11 x64 · ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-win-x64.zip) | **Unsigned.** Requires .NET Framework 4.8 and WebView2. Extract the entire ZIP and open `Plum Office.exe`. |
-| [macOS 14+ · Apple Silicon and Intel · ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-mac-universal.zip) | **Not tested on a physical Mac.** Ad hoc signature only. No Developer ID signature or Apple notarization. See the [Mac guide](docs/macos.md). |
+| [Browser app and source · ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-source.zip) | Open `Plum-Office/index.html` in Chrome or Edge for manual handoff. |
 
-Check the SHA-256 on the [download page](https://plumspace.github.io/plum-office/en/#download). Keep operating system protections enabled. If macOS cannot verify the developer, use the included `Plum Office Web.html` for manual handoff.
+Check the SHA-256 on the [download page](https://plumspace.github.io/plum-office/en/#download). Keep operating system protections enabled.
+
+We withdrew the Mac desktop app after a reported startup crash. Use the browser app for manual handoff.
 
 ## Try one request
 
@@ -137,7 +139,7 @@ Plum Office checks known executable locations and publisher signatures. Each use
 
 ## Build and test
 
-**Windows 10/11 x64** builds are unsigned and need .NET Framework 4.8 and the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download). The **[macOS 14+ preview](docs/macos.md)** targets Apple silicon and Intel with an ad hoc signature. Apple notarization and native Mac launch testing are pending. Keep operating system protections enabled.
+**Windows 10/11 x64** builds are unsigned and need .NET Framework 4.8 and the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download). Keep operating system protections enabled.
 
 Use Node.js 24, pnpm 11.25.0 and PowerShell 7.2 or newer. Windows builds also need the .NET Framework x64 C# compiler and WebView2 Runtime. The first build restores a checksum-pinned WebView2 SDK from NuGet. The UI has no runtime npm dependencies.
 
@@ -156,8 +158,6 @@ pnpm package:windows
 pnpm test:windows
 pnpm package:source
 ```
-
-To include the Mac preview from Windows, see [the cross-build prerequisites](docs/publish.md) and run `pnpm verify:preview`. For a native build and an offscreen launch check, follow [the Mac instructions](docs/macos.md).
 
 `pnpm verify:release` extracts the source in a temporary directory, restores locked development packages, runs the tests, builds the Windows ZIP, exercises a hidden WebView2 instance and reruns browser tests against the extracted UI. It checks that the source ZIP reproduces on that machine and that the bilingual website serves matching downloads. The three ZIPs, their SHA-256 files and a local `dist/site/index.html` land in `dist/`. [Prepare a static release site](docs/publish.md).
 

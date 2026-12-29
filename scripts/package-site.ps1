@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 # Build from reviewed inputs only. A second destination is used by the clean
 # release gate to publish the verified archives together, never the source tree.
-param([string] $ReleaseDirectory, [switch] $WithMac, [switch] $SourceOnly)
+param([string] $ReleaseDirectory, [switch] $SourceOnly)
 
 $ErrorActionPreference = 'Stop'
 if (!$IsWindows) { throw 'Build the site from the Windows release checkout.' }
@@ -10,7 +10,6 @@ $dist = Join-Path $root 'dist'
 $utf8 = [Text.UTF8Encoding]::new($false, $true)
 $source = 'Plum-Office-source.zip'
 $windows = 'Plum-Office-win-x64.zip'
-if ($SourceOnly -and $WithMac) { throw 'Choose either a source-only site or a site with desktop downloads.' }
 $modeArgs = @()
 $siteFolder = 'site'
 $downloads = @($source, "$source.sha256")
@@ -25,11 +24,6 @@ $mac = 'Plum-Office-mac-universal.zip'
 $baseRequired = @('index.html', '404.html', 'en/index.html', '.nojekyll') +
     @($downloads | ForEach-Object { "downloads/$_" })
 $macFiles = @("downloads/$mac", "downloads/$mac.sha256")
-$required = $baseRequired
-if ($WithMac) {
-    $downloads += @($mac, "$mac.sha256")
-    $required += $macFiles
-}
 . (Join-Path $root 'host/package-assets.ps1')
 
 function Assert-PlumPath([string] $path, [bool] $directory) {
@@ -101,11 +95,10 @@ function Assert-PlumWindows([string] $file, [string] $scratch) {
 }
 
 function Assert-PlumSiteList($files, [switch] $Previous) {
-    # Match the previous archive's own download set when switching the macOS option.
-    # The generated site must still match the requested option exactly.
-    $expected = $required
+    # An older site can contain a withdrawn Mac archive. Recognize it only
+    # while validating the previous copy for replacement.
+    $expected = $baseRequired
     if ($Previous -and !$SourceOnly) {
-        $expected = $baseRequired
         if ($macFiles[0] -cin $files -or $macFiles[1] -cin $files) { $expected += $macFiles }
     }
     $seen = @{}
@@ -198,7 +191,6 @@ function Publish-PlumSite([string] $target, [string] $bundle, [bool] $includeDow
         if ($includeDownloads) {
             Assert-PlumDigest (Join-Path $after $source)
             if (!$SourceOnly) { Assert-PlumDigest (Join-Path $after $windows) }
-            if ($WithMac) { Assert-PlumDigest (Join-Path $after $mac) }
         }
         $installed = @()
         $previous = @()
@@ -261,12 +253,6 @@ try {
         throw 'The source ZIP does not match this checkout. Rebuild it before packaging the site.'
     }
     if (!$SourceOnly) { Assert-PlumWindows (Join-Path $bundle $windows) $scratch }
-    if ($WithMac) {
-        $python = if ($env:PLUM_PYTHON) { $env:PLUM_PYTHON } else { 'python' }
-        Assert-PlumDigest (Join-Path $bundle $mac)
-        & $python -I -X utf8 (Join-Path $PSScriptRoot 'verify-macos.py') (Join-Path $bundle $mac)
-        if ($LASTEXITCODE -ne 0) { throw 'The Mac preview does not match this checkout.' }
-    }
 
     [void][IO.Directory]::CreateDirectory($build)
     $raw = & node (Join-Path $PSScriptRoot 'build-site.cjs') $build $bundle @modeArgs

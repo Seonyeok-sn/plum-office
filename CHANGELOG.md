@@ -2,9 +2,10 @@
 
 ## 1.0.0-rc.4
 
-### Desktop previews and browser app
+### Windows preview and browser app
 
-- [Windows x64 and macOS 14+ ZIPs](https://plumspace.github.io/plum-office/en/#download) and their SHA-256 checksums are now available alongside the original source archive. The Windows build is unsigned. The universal Mac preview has only an ad hoc signature, has no Apple notarization and has not been tested on a physical Mac.
+- We withdrew the macOS desktop build after a reported crash on startup. The [unsigned Windows x64 ZIP and source ZIP](https://plumspace.github.io/plum-office/en/#download) are unchanged.
+- Mac 앱에서 시작 직후 종료되는 문제가 보고돼 배포를 중단했습니다. [Windows x64 시험판과 소스 ZIP](https://plumspace.github.io/plum-office/#download)은 이전과 동일합니다.
 - The original RC4 source ZIP and tag are unchanged. The browser app supports manual handoff. Automatic execution requires a desktop build and a compatible client.
 - The English and Korean guides link to [the website](https://plumspace.github.io/plum-office/en/) and [the 27-second tour](https://plumspace.github.io/plum-office/tour/en/), with selectable scenes and text descriptions.
 
@@ -19,7 +20,7 @@
 - Paste a `skills add` command, GitHub URL or skills.sh link, or choose a local folder or SKILL.md. Global search opens the importer without contacting GitHub. Inspect the entry, companion files and text to be sent. A package installs only in this profile and no scripts run.
 - Link a skill to specific assignments across teams. Toggle its use, select text references, see added characters, review a new revision before replacing the old one and uninstall the local copy. Chat and workflow exports exclude the package files.
 - Pause a whole team while keeping individual choices, remove it or restore a built-in with its defaults. Reusing a custom team name no longer risks reusing its old ID in saved plans. Roles with overlapping Korean display names are rejected on new edits.
-- Both languages include updated guidance and an installation walkthrough. The Windows test uses an invisible WebView2 with isolated files and simulated network responses. The Mac build remains an ad hoc signed preview pending native verification.
+- Both languages include updated guidance and an installation walkthrough. The Windows test uses an invisible WebView2 with isolated files and simulated network responses.
 
 ## 1.0.0-rc.3
 
@@ -29,7 +30,7 @@
 - Edit team names and roles. Try up to six custom teams with a dedicated skill and an office desk each. Archive or restore them. The planner and saved assignments respect these changes. Conversation transfers preserve custom team labels without exporting the private configuration.
 - Open or save either of two new bilingual event pages from the site. These are designed examples with original vector artwork. The [recorded results](docs/outputs.json) remain available separately for comparison.
 
-### Try the Mac preview
+### Initial Mac preview (withdrawn in RC4)
 
 - The [macOS 14+ preview](docs/macos.md) includes a universal desktop app, local client bridge and a standalone HTML file for manual handoff. The app is ad hoc signed and unnotarized. Native Mac validation is still pending.
 - The optional release check builds both architectures, checks the archive, exercises manual handoff and runs WebKit tests. The Windows-only release route remains available.

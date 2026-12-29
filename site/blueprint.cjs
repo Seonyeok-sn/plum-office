@@ -32,7 +32,6 @@ const paths = {
   menu: 'M3 6h18M3 12h18M3 18h18',
   file: 'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4',
   code: 'M7 6l-5 6 5 6m10-12 5 6-5 6M14 4l-4 16',
-  mac: 'M4 4h16v13H4z M1.5 20h21 M10 14h4',
   win: 'M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z',
   settings: 'M3 7h4m4 0h10M3 17h10m4 0h4M7 4h4v6H7zm6 10h4v6h-4z',
   lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2',

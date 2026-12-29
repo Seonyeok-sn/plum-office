@@ -43,14 +43,16 @@
 - **여러 팀이 필요할 때** 총괄 역할인 CEO가 업무를 나눕니다. 전송 전 팀별 지시문과 모델, 추론량을 확인하고 바꿀 수 있습니다. 사무실 도면에서 지금 누구에게 일이 넘어갔는지 보세요.
 - **같은 일을 반복할 때** 팀 구성과 순서를 저장합니다. 지난 대화나 파일을 넘기지 않고 이번 자료로 시작합니다. 실행별 호출 수와 토큰도 비교할 수 있습니다.
 
-## 데스크톱 시험판 받기
+## Plum Office 받기
 
 | 다운로드 | 실행 전 확인 |
 | --- | --- |
 | [Windows 10/11 x64 · ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-win-x64.zip) | **발행자 서명이 없습니다.** .NET Framework 4.8과 WebView2가 필요합니다. 압축을 모두 풀고 `Plum Office.exe`를 여세요. |
-| [macOS 14+ · Apple Silicon 및 Intel · ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-mac-universal.zip) | **실제 Mac에서 실행을 확인하지 않았습니다.** 임시 서명만 있고 Apple 개발자 ID 서명과 공증은 없습니다. [Mac 사용 안내](docs/macos.md)를 확인하세요. |
+| [브라우저 앱과 소스 · ZIP](https://github.com/plumspace/plum-office/releases/download/v1.0.0-rc.4/Plum-Office-source.zip) | Chrome이나 Edge에서 `Plum-Office/index.html`을 열어 직접 전달을 사용하세요. |
 
-[다운로드 페이지](https://plumspace.github.io/plum-office/#download)에서 ZIP의 SHA-256을 확인할 수 있습니다. 운영체제의 보안 설정을 유지하세요. Mac에서 개발자를 확인할 수 없다는 안내가 뜨면 동봉된 `Plum Office Web.html`로 직접 전달을 사용할 수 있습니다.
+[다운로드 페이지](https://plumspace.github.io/plum-office/#download)에서 ZIP의 SHA-256을 확인할 수 있습니다. 운영체제의 보안 설정을 유지하세요.
+
+실행 직후 앱이 종료되는 문제가 보고돼 Mac용 앱 배포를 중단했습니다. 브라우저에서 직접 전달을 이용할 수 있습니다.
 
 ## 처음 써 보기
 
@@ -137,7 +139,7 @@ Mac에서는 새 요청, 검색, 전송 전 확인 단축키에 **⌘** 키를 �
 
 ## 빌드와 검증
 
-**Windows 10/11 x64** 빌드는 발행자 서명이 없습니다. .NET Framework 4.8과 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download)이 필요합니다. **[macOS 14+ 미리보기](docs/macos.md)**는 Apple Silicon과 Intel을 대상으로 하며 임시 서명만 적용합니다. Apple 공증과 실제 Mac 실행 검증은 아직입니다. 운영체제의 보안 설정을 유지하세요.
+**Windows 10/11 x64** 빌드는 발행자 서명이 없습니다. .NET Framework 4.8과 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download)이 필요합니다. 운영체제의 보안 설정을 유지하세요.
 
 Node.js 24, pnpm 11.25.0, PowerShell 7.2 이상을 권장합니다. Windows 빌드에는 .NET Framework x64 C# 컴파일러와 WebView2 Runtime이 필요합니다. 최초 빌드에서 NuGet의 고정된 WebView2 SDK를 내려받아 해시를 확인합니다.
 
@@ -151,8 +153,6 @@ pnpm package:windows
 pnpm test:windows
 pnpm package:source
 ```
-
-Windows에서 Mac 미리보기를 함께 만들려면 [빌드 준비](docs/publish.ko.md)를 확인하고 `pnpm verify:preview`를 실행하세요. Mac에서 직접 빌드하고 화면을 띄우지 않고 시작을 검사하려면 [Mac 안내](docs/macos.md)를 참고하세요.
 
 `pnpm verify:release`는 별도 임시 폴더에서 공개용 소스만 풀어 의존성 설치, 테스트, Windows 빌드, 보이지 않는 WebView2 검사, 압축 해제한 앱의 브라우저 테스트, 소스 ZIP 재현 검사를 진행합니다. 한·영 소개 사이트의 내려받기 파일도 대조합니다. 검증한 ZIP 3개와 SHA-256 파일, 로컬 소개 사이트 `dist/site/index.html`을 `dist/`에 저장합니다. 테스트에는 모의 응답과 기존 기록을 쓰며 실제 모델의 품질·접속 여부·청구액은 검증하지 않습니다. [소개 사이트 배포 안내](docs/publish.ko.md)를 확인하세요.
 

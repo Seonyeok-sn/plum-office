@@ -16,7 +16,7 @@ $winName = 'Plum-Office-win-x64.zip'
 $siteName = 'Plum-Office-site.zip'
 $macName = 'Plum-Office-mac-universal.zip'
 $releases = @($sourceName, $winName, $siteName)
-if ($WithMac) { $releases += $macName }
+# Optional macOS checks stay in the temporary checkout. Never stage that app for release.
 
 function Test-PlumMacPreview {
     $go = if ($env:PLUM_GO) { $env:PLUM_GO } else { 'go' }
@@ -45,7 +45,7 @@ function Test-PlumMacPreview {
         if ($LASTEXITCODE -ne 0) { throw 'Extracted Mac manual handoff test failed.' }
         & node --test --test-concurrency=2 mac-interface.test.cjs custom-floor.test.cjs skills-flow.test.cjs skill-library-flow.test.cjs
         if ($LASTEXITCODE -ne 0) { throw 'Extracted WebKit tests failed.' }
-        Write-Output 'Universal preview and local WebKit assets checked. A native launch on macOS remains a separate check.'
+        Write-Output 'Local WebKit assets checked. The withdrawn Mac archive stays in the temporary checkout.'
     } finally {
         $env:PLUM_TEST_WEBKIT, $env:PLUM_TEST_ROOT, $env:GOTOOLCHAIN, $env:GOWORK, $env:GOPROXY, $env:GOFLAGS, $env:GOENV = $before
     }
@@ -103,7 +103,7 @@ try {
         }
         # Build and test the static site in the same clean checkout. Publish
         # the matching bundles to the original dist only after all checks pass.
-        & (Join-Path $clean 'scripts/package-site.ps1') -ReleaseDirectory $output -WithMac:$WithMac
+        & (Join-Path $clean 'scripts/package-site.ps1') -ReleaseDirectory $output
         foreach ($name in $releases) {
             $copy = Join-Path $output $name
             Test-PlumArchiveHash $copy

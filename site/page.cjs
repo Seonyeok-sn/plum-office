@@ -125,7 +125,7 @@ function tour({ t, rel, lang, attachment }) {
  </section>`;
 }
 
-function downloads({ t, version, rel, win, mac, source, lang, attachment }) {
+function downloads({ t, version, rel, win, source, lang, attachment }) {
   const rows = [
     [
       win,
@@ -136,17 +136,6 @@ function downloads({ t, version, rel, win, mac, source, lang, attachment }) {
       t(
         'Windows 10/11, .NET Framework 4.8, WebView2가 필요합니다. 한 폴더에 모두 풀고 Plum Office.exe를 여세요.',
         'Windows 10/11 x64, .NET Framework 4.8 and WebView2 Runtime. Extract all files into one folder and open Plum Office.exe.'
-      ),
-    ],
-    [
-      mac,
-      'mac',
-      'mac',
-      'macOS 14+',
-      t('실기 미검증', 'Untested'),
-      t(
-        'Apple Silicon과 Intel용입니다. 임시 서명만 있으며 Apple 개발자 ID 서명과 공증은 없습니다. 실제 Mac에서는 아직 테스트하지 않았습니다.',
-        'For Apple Silicon and Intel. Ad hoc signature only, without Developer ID signing or Apple notarization. Not tested on a physical Mac.'
       ),
     ],
     [
@@ -174,7 +163,7 @@ function downloads({ t, version, rel, win, mac, source, lang, attachment }) {
    <div><code data-digest>${f.digest}</code>
    <div class="digest-actions"><a href="${rel}downloads/${filename(f)}.sha256" ${attachment('downloads/' + filename(f) + '.sha256')}>${icon('download', 14)} .sha256</a>
    <button class="js-only" data-copy>${icon('copy', 14)} ${t('해시 복사', 'Copy digest')}</button></div>
-   <p>${id === 'mac' ? 'Terminal' : 'PowerShell'}</p><code>${id === 'mac' ? 'shasum -a 256 ' : 'Get-FileHash -Algorithm SHA256 .\\'}${filename(f)}</code></div>
+   <p>PowerShell</p><code>Get-FileHash -Algorithm SHA256 .\\${filename(f)}</code></div>
   </details>
  </article>`
     )
@@ -189,7 +178,6 @@ function downloads({ t, version, rel, win, mac, source, lang, attachment }) {
   <div class="download-head"><h2 id="start-title">${win ? t('내 기기에서 시작하기', 'Get Plum Office') : t('브라우저에서 직접 전달하기', 'Try manual handoff')}</h2><span class="meta">v${version} &nbsp; / &nbsp; ${win ? t('공개 후보', 'Release candidate') : t('소스 공개 후보', 'Source preview')}</span></div>
   <div class="download-grid">
    <div class="files"> <div class="platforms">${rows}</div>
-    ${mac ? `<p class="mac-advice">${icon('lock', 16)}<span>${t('Mac에서 앱이 차단되면 보안 설정을 유지하고 동봉한 Plum Office Web.html로 직접 전달하세요.', 'If macOS blocks the app, keep security settings intact and use the included Plum Office Web.html for manual handoff.')}</span></p>` : ''}
     <div class="checkfile js-only"><label for="verify-file">${icon('check', 16)} ${t('받은 ZIP 검사', 'Verify a downloaded ZIP')}<input type="file" accept=".zip" id="verify-file"></label><span aria-live="polite" id="file-status">${t('이 브라우저에서만 검사합니다.', 'Checked only in your browser.')}</span></div>
    </div>
    <div class="start-guide" data-reveal>
@@ -246,10 +234,10 @@ function changes({ t, version, stats }) {
       ),
     ],
     [
-      t('Mac 미리보기', 'Mac preview'),
+      t('Mac 앱 배포 중단', 'Mac app withdrawn'),
       t(
-        'Apple Silicon과 Intel용 앱, 브라우저에서 직접 전달할 수 있는 HTML을 함께 만들었습니다. 실제 Mac에서 실행 검증과 공증이 남아 있습니다.',
-        'A universal Mac build includes a browser file for manual handoff. Testing on Mac hardware and notarization are pending.'
+        '시작할 때 앱이 종료되는 문제가 보고돼 Mac 앱 배포를 중단했습니다. 소스 코드 ZIP을 풀고 Chrome이나 Edge에서 index.html을 열면 직접 전달을 쓸 수 있습니다.',
+        'We withdrew the Mac app after a reported crash at launch. For manual handoff, extract the source ZIP and open index.html in Chrome or Edge.'
       ),
     ],
     [

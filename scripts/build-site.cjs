@@ -66,10 +66,7 @@ function archive(name) {
 }
 const sourceOnly = process.argv[4] === '--source-only';
 assert.equal(process.argv.length, sourceOnly ? 5 : 4, 'Unknown website mode');
-const mac =
-  !sourceOnly && fs.existsSync(path.join(release, 'Plum-Office-mac-universal.zip'))
-    ? archive('Plum-Office-mac-universal.zip')
-    : null;
+// Only ship the public packages, even when an older Mac archive remains in dist.
 const win = sourceOnly ? null : archive('Plum-Office-win-x64.zip'),
   source = archive('Plum-Office-source.zip');
 // Ship a single stylesheet. Keep the interactive sections independent in source.
@@ -103,7 +100,7 @@ for (const lang of ['ko', 'en']) {
     emit('assets/' + file + '.html', require('../site/reading.cjs').reading(lang, edition));
   }
   publishAsset('docs/workflows.' + lang + '.json');
-  const html = page({ lang, version, win, mac, source, stats, log, attachment });
+  const html = page({ lang, version, win, source, stats, log, attachment });
   assert(!html.includes('[object Object]') && !html.includes('undefined'));
   emit(lang === 'ko' ? 'index.html' : 'en/index.html', html);
 }

@@ -2,7 +2,7 @@
 
 [User guide](guide.md) · [Privacy and security](../SECURITY.md) · [Contributor checklist](../CONTRIBUTING.md)
 
-The UI runs from local files with no frontend build. Open [index.html](../index.html) for manual handoff. The Windows host loads the same assets in WebView2. The [Mac preview](macos.md) uses a WKWebView over packaged files and a Go helper connected by private pipes. Both bridges add client connections, restricted text execution, account queries and file saving. A website preview has no host privileges.
+The UI runs from local files with no frontend build. Open [index.html](../index.html) for manual handoff. The Windows host loads the same assets in WebView2. The [withdrawn Mac build](macos.md) uses a WKWebView over packaged files and a Go helper connected by private pipes. Both bridges add client connections, restricted text execution, account queries and file saving. A website preview has no host privileges.
 
 ## One request
 

@@ -4,7 +4,7 @@
 
 ## Start small
 
-Launch the Windows app or the [macOS preview](#macos-preview). For manual handoff, you can also open `index.html` from the extracted source in a recent desktop version of Chrome or Edge. Pick English or Korean. You can change the language later from the top bar. Existing conversation text keeps its original language.
+Launch the Windows app. For manual handoff, you can also open `index.html` from the extracted source in a recent desktop version of Chrome or Edge. Pick English or Korean. You can change the language later from the top bar. Existing conversation text keeps its original language.
 
 - **No connection.** Skip setup. Review a request, choose **Manual**, copy one team's prompt to your own assistant and paste its answer back. Review what you copy. Any usage in that assistant belongs to its account.
 - **One connection.** In the desktop app, use a supported official CLI installed on your computer. Sign in to the CLI with your own account and check its status in Connections. Try a **Quick question** for one low-effort call. Verify the returned content and usage before using a multi-step plan.
@@ -12,11 +12,9 @@ Launch the Windows app or the [macOS preview](#macos-preview). For manual handof
 
 Use Ctrl+Enter on Windows or ⌘+Enter on Mac to inspect the action first. The button next to the input shows what Enter will do. Some actions dispatch immediately. Shift+Enter adds a line. You can also create an empty room without a model call.
 
-## macOS preview
+## On a Mac
 
-The universal preview targets macOS 14 or later on Apple silicon and Intel. Extract the ZIP and move `Plum Office.app` to Applications. This build has an ad hoc signature and lacks an Apple Developer ID signature and notarization. If macOS cannot verify the developer, keep your security settings and open the extracted `Plum Office Web.html` for manual handoff. Stop if macOS reports damage or malware. The web file and app use separate storage.
-
-For automatic runs, open the app's **Sign-in guide** and sign in to the official Codex, Claude Code or Antigravity CLI in Terminal. Choose **Check again** in the app and enable the services you need. Keep credentials out of Plum Office. Outside a text field, use ⌘+I for a new request and ⌘+K for search. See the [Mac setup guide](macos.md) for details.
+We withdrew the desktop app after a reported crash at launch. Download the [source ZIP](https://plumspace.github.io/plum-office/en/#download), extract it and open `Plum-Office/index.html` in Chrome or Edge. Choose **Manual** to copy instructions and paste replies. The browser app stores data separately and cannot run local clients automatically.
 
 ## Choose what a team does
 

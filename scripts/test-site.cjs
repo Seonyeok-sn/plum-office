@@ -13,10 +13,8 @@ const version = require('../package.json').version;
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '../dist/site'));
 const sourceOnly = process.argv[3] === '--source-only';
 assert(process.argv.length <= (sourceOnly ? 4 : 3), 'Unknown website test mode');
-const hasMac = !sourceOnly && fs.existsSync(path.join(dir, 'downloads/Plum-Office-mac-universal.zip'));
 const packages = new Map([['source', 'source']]);
 if (!sourceOnly) packages.set('windows', 'win-x64');
-if (hasMac) packages.set('mac', 'mac-universal');
 const attachmentCount = 6 + packages.size;
 const read = (f) => fs.readFileSync(path.join(dir, f));
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -69,8 +67,9 @@ function inspect() {
         html.includes('v' + version) &&
         html.includes('v' + stats.version)
     );
+    assert.doesNotMatch(html, /Plum-Office-mac-universal\.zip|data-download="mac"|Mac preview|Mac 미리보기/i);
     if (sourceOnly) {
-      assert.doesNotMatch(html, /Plum-Office-(?:win-x64|mac-universal)\.zip|data-download="(?:windows|mac)"/);
+      assert.doesNotMatch(html, /Plum-Office-win-x64\.zip|data-download="windows"/);
       assert(html.includes(lang === 'ko' ? '소스 받기' : 'Get source'));
     }
     assert(html.includes('href="https://github.com/plumspace/plum-office"'));
@@ -211,16 +210,6 @@ async function downloads(p) {
     const notice = p.locator('#' + info);
     assert((await badge.isVisible()) && (await notice.isVisible()));
     if (kind === 'windows') assert.match(await badge.innerText(), ko ? /발행자 서명 없음/ : /Unsigned/);
-    if (kind === 'mac') {
-      assert.match(await badge.innerText(), ko ? /실기 미검증/ : /Untested/);
-      const text = await notice.innerText();
-      assert.match(text, ko ? /임시 서명만/ : /Ad hoc signature only/);
-      assert.match(
-        text,
-        ko ? /개발자 ID 서명과 공증은 없/ : /without Developer ID signing or Apple notarization/
-      );
-      assert.match(text, ko ? /실제 Mac에서는 아직 테스트하지 않/ : /Not tested on a physical Mac/);
-    }
   }
   // A local JSON link can navigate to the raw file instead of saving it in Edge.
   // Exercise the visible controls with the same bytes served by a static host.
